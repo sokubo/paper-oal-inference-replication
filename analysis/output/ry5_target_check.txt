@@ -1,0 +1,12 @@
+ cell n_reps bias_ate mean_target_minus_ate sd_target emp_sd mean_se_emp
+    I    100   0.0813                0.0436    0.1761  0.410       0.350
+   II    100   0.7126                0.6505    0.2084  0.488       0.462
+  III    100   0.0691                0.0766    0.0174  0.147       0.140
+ mean_se_stk cov_ate_emp cov_ate_stk cov_target_emp cov_target_stk mcse_cov
+       0.371        0.91        0.91           0.94           0.94   0.0218
+       0.473        0.63        0.64           0.95           0.96   0.0218
+       0.141        0.91        0.91           0.95           0.95   0.0218
+ mean_size p_superset
+      7.78       0.92
+      1.35       0.00
+      5.13       0.02

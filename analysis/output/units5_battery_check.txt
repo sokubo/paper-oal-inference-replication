@@ -1,0 +1,4 @@
+units_check5.R: rows with c = 1 against output/battery5_table.csv and output/battery5_selection.csv
+(same arms, seeds, folds and code; values compared at the 15 significant digits with which the battery wrote them).
+table: compared values 924 (cells Bd C H HE I II III IV6 M P1 P2); max |difference| = 0; values that differ: 0
+selection: compared values 220; max |difference| = 0; values that differ: 0

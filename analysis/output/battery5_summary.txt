@@ -1,0 +1,1852 @@
+# sim_battery5.R  run on 2026-11-29 15:15
+# n_reps: main cells 500, growing-p cells 300, boundary-sequence cells 500; cores 12; total 91.6 min
+# ctmle package available: TRUE
+# cell P2 omits the full-set arm (201-parameter logistic refit on 400 training observations is degenerate).
+# out_thr_arm (arm-specific pilots; every main cell but P2, and cell EM) and cell EM (opposite slopes of Z1) are reported in Web Appendix C only.
+# cov_w1_stk/cov_w2_stk, width_w1_stk/width_w2_stk: widened intervals of Theorem 3, critical value 1.96 + c_B (c_B = 1, 2); *cv*: bias-aware cv(c_B).
+# Boundary-sequence cells run the reduced arm set oracle/full/out_thr/out_bic/oal_fix/oads_thr/oads_bic/bch (+ oracle_ols, ols_full, ols_pds, ols_obs).
+# AIPW arms: se_emp = empirical variance of the AIPW pseudo-observations; se_stk = stacked sandwich (B.1) of Lemma A4.
+# Least-squares arms (oracle_ols, ols_full, ols_pds, ols_obs): se_emp = classical SE; se_stk = HC3 SE. ry2: as AIPW.
+# Outcome arm: |t_j| >= sqrt(log n_tr) on the full least-squares pilot (classical SE). Gaussian BIC = n log(RSS/n) + df log n.
+# Coverage of nominal 95 percent Wald intervals. mcse = Monte Carlo SE. thr_bdry: realized threshold t_n * se_j of Z3, Z4. 
+
+==== cell I : I (n=500,p=20) 
+         arm      bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+      oracle  0.000596  0.241 0.241       0.232       0.242        0.961
+        full -0.004023  0.330 0.330       0.318       0.370        0.965
+     out_thr  0.002288  0.247 0.247       0.233       0.245        0.945
+     out_bic -0.010772  0.271 0.271       0.250       0.267        0.920
+     oal_fix  0.851364  0.317 0.908       0.229       0.231        0.723
+    oal_wamd -0.007572  0.309 0.309       0.288       0.320        0.931
+    oads_thr  0.002288  0.247 0.247       0.233       0.245        0.945
+    oads_bic -0.010772  0.271 0.271       0.250       0.267        0.920
+     trt_bic  0.006734  0.338 0.337       0.313       0.344        0.928
+         bch  0.001552  0.317 0.317       0.299       0.335        0.944
+ out_thr_arm  0.012052  0.259 0.259       0.235       0.246        0.907
+  oracle_ols  0.005359  0.218 0.218       0.203       0.204        0.932
+    ols_full  0.009384  0.239 0.239       0.233       0.238        0.975
+     ols_pds  0.006016  0.238 0.238       0.231       0.234        0.970
+     ols_obs  0.006547  0.220 0.220       0.203       0.204        0.924
+     oal_ipw  0.124853  0.290 0.316       0.318          NA        1.094
+    goal_ipw  0.106713  0.283 0.302       0.306          NA        1.082
+         ry2  0.030535  0.387 0.388       0.349       0.370        0.900
+       ctmle  0.010773  0.301 0.301       0.233          NA        0.774
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.002   0.936   0.948     0.908      0
+        1.121   0.948   0.978     1.247      0
+        0.991   0.936   0.948     0.915      0
+        0.985   0.938   0.944     0.978      0
+        0.731   0.114   0.118     0.897      0
+        1.035   0.932   0.950     1.128      0
+        0.991   0.936   0.948     0.915      0
+        0.985   0.938   0.944     0.978      0
+        1.019   0.934   0.960     1.229      0
+        1.056   0.942   0.964     1.173      0
+        0.952   0.924   0.940     0.920      0
+        0.937   0.926   0.932     0.796      0
+        0.996   0.950   0.950     0.913      0
+        0.981   0.952   0.954     0.906      0
+        0.928   0.924   0.928     0.797      0
+           NA   0.920      NA     1.245      0
+           NA   0.928      NA     1.199      0
+        0.956   0.930   0.940     1.367      0
+           NA   0.854      NA     0.913      0
+         arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+      oracle      6.00         1.0000            1.0000         1.000
+        full     20.00         0.0000            1.0000         0.000
+     out_thr      6.19         0.8136            0.9956         0.971
+     out_bic      8.35         0.1276            0.9988         0.650
+     oal_fix      1.08         0.0000            0.0000         1.000
+    oal_wamd     12.16         0.0284            0.9396         0.127
+    oads_thr      6.19         0.8136            0.9956         0.971
+    oads_bic      8.35         0.1276            0.9988         0.650
+     trt_bic      8.67         0.0000            0.0464         0.000
+         bch     11.63         0.0000            0.9996         0.000
+ out_thr_arm      6.40         0.6168            0.9640         0.942
+  oracle_ols      6.00             NA                NA            NA
+    ols_full     20.00             NA                NA            NA
+     ols_pds     11.48             NA                NA            NA
+     ols_obs      6.16             NA                NA            NA
+     oal_ipw     12.05             NA                NA            NA
+    goal_ipw     15.69             NA                NA            NA
+         ry2      8.15             NA                NA            NA
+       ctmle       NaN             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000       0.00          NA             NA         0.263
+           1.000      12.00          NA             NA         0.263
+           0.999       0.17          NA             NA         0.263
+           1.000       1.96          NA             NA         0.263
+           0.280       0.00          NA             NA         0.263
+           1.000       4.83          NA             NA         0.263
+           0.999       0.17           0              0         0.263
+           1.000       1.96           0              0         0.263
+           1.000       2.29          NA             NA         0.263
+           1.000       3.63          NA             NA         0.263
+           0.995       0.38          NA             NA         0.263
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell II : II (n=200,p=50) 
+         arm     bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+      oracle  0.01894  0.415 0.415       0.412       0.460        0.993
+        full -0.06402  2.325 2.323       2.295       3.159        0.987
+     out_thr  0.35610  0.415 0.547       0.375       0.419        0.902
+     out_bic  0.44178  0.437 0.621       0.361       0.401        0.827
+     oal_fix  0.76148  0.335 0.832       0.333       0.335        0.996
+    oal_wamd  0.12382  1.032 1.038       1.057       1.433        1.025
+    oads_thr  0.35610  0.415 0.547       0.375       0.419        0.902
+    oads_bic  0.44127  0.436 0.620       0.362       0.401        0.828
+     trt_bic  0.15655  0.700 0.717       0.661       0.765        0.944
+         bch  0.09943  0.698 0.705       0.672       0.812        0.962
+ out_thr_arm  0.52434  0.429 0.677       0.387       0.438        0.904
+  oracle_ols  0.00395  0.328 0.328       0.321       0.327        0.979
+    ols_full -0.00218  0.430 0.430       0.415       0.482        0.966
+     ols_pds -0.00752  0.390 0.389       0.374       0.387        0.959
+     ols_obs  0.19841  0.383 0.431       0.305       0.309        0.797
+     oal_ipw  0.21540  0.396 0.451       0.415          NA        1.047
+    goal_ipw  0.21505  0.392 0.447       0.398          NA        1.016
+         ry2  0.64227  0.492 0.809       0.459       0.473        0.933
+       ctmle  0.03380  0.634 0.634       0.292          NA        0.461
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.108   0.952   0.962      1.61      0
+        1.359   0.958   0.992      9.00      0
+        1.008   0.808   0.836      1.47      0
+        0.917   0.710   0.738      1.42      0
+        1.001   0.388   0.388      1.31      0
+        1.389   0.970   0.994      4.14      0
+        1.008   0.808   0.836      1.47      0
+        0.919   0.710   0.738      1.42      0
+        1.092   0.914   0.958      2.59      0
+        1.163   0.942   0.970      2.63      0
+        1.022   0.702   0.762      1.52      0
+        0.997   0.944   0.952      1.26      0
+        1.121   0.948   0.970      1.63      0
+        0.992   0.932   0.942      1.47      0
+        0.809   0.844   0.846      1.20      0
+           NA   0.908      NA      1.63      0
+           NA   0.910      NA      1.56      0
+        0.961   0.660   0.686      1.80      0
+           NA   0.617      NA      1.15     12
+         arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+      oracle    6.0000         1.0000            1.0000        1.0000
+        full   50.0000         0.0000            1.0000        0.0000
+     out_thr    4.6304         0.0036            0.0204        0.9416
+     out_bic    3.8388         0.0012            0.0172        0.9276
+     oal_fix    0.0432         0.0000            0.0000        1.0000
+    oal_wamd   23.6704         0.0000            0.6012        0.0672
+    oads_thr    4.6304         0.0036            0.0204        0.9416
+    oads_bic    3.8404         0.0012            0.0172        0.9276
+     trt_bic    7.1908         0.0000            0.0016        0.0392
+         bch   10.4328         0.0008            0.5020        0.0340
+ out_thr_arm    4.9548         0.0000            0.0056        0.8796
+  oracle_ols    6.0000             NA                NA            NA
+    ols_full   50.0000             NA                NA            NA
+     ols_pds   11.6180             NA                NA            NA
+     ols_obs    5.0000             NA                NA            NA
+     oal_ipw   23.9440             NA                NA            NA
+    goal_ipw   36.7400             NA                NA            NA
+         ry2    1.6620             NA                NA            NA
+       ctmle       NaN             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+          1.0000       0.00          NA             NA         0.448
+          1.0000      42.00          NA             NA         0.448
+          0.1576       1.13          NA             NA         0.448
+          0.1042       1.06          NA             NA         0.448
+          0.0002       0.00          NA             NA         0.448
+          0.8356      16.69          NA             NA         0.448
+          0.1576       1.13      0.0000         0.0000         0.448
+          0.1042       1.06      0.0016         0.0016         0.448
+          0.7648       2.02          NA             NA         0.448
+          0.8304       3.41          NA             NA         0.448
+          0.1320       2.67          NA             NA         0.448
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell III : III (n=2000,p=20, local boundary) 
+         arm     bias emp_sd   rmse mean_se_emp mean_se_stk se_ratio_emp
+      oracle 0.001299 0.1098 0.1097      0.1137      0.1164        1.036
+        full 0.006723 0.1343 0.1344      0.1343      0.1483        1.000
+     out_thr 0.079325 0.0972 0.1254      0.0976      0.0982        1.004
+     out_bic 0.075081 0.1014 0.1261      0.1004      0.1015        0.990
+     oal_fix 0.081507 0.1028 0.1311      0.1043      0.1046        1.014
+    oal_wamd 0.018251 0.1336 0.1347      0.1264      0.1352        0.946
+    oads_thr 0.079325 0.0972 0.1254      0.0976      0.0982        1.004
+    oads_bic 0.075081 0.1014 0.1261      0.1004      0.1015        0.990
+     trt_bic 0.002365 0.1409 0.1408      0.1412      0.1538        1.002
+         bch 0.007977 0.1337 0.1338      0.1323      0.1449        0.989
+ out_thr_arm 0.080783 0.0956 0.1251      0.0977      0.0983        1.023
+  oracle_ols 0.001404 0.0993 0.0992      0.1036      0.1039        1.043
+    ols_full 0.001448 0.1112 0.1111      0.1166      0.1174        1.048
+     ols_pds 0.000698 0.1111 0.1110      0.1163      0.1169        1.047
+     ols_obs 0.069254 0.0990 0.1207      0.0952      0.0954        0.961
+     oal_ipw 0.056658 0.1501 0.1603      0.1639          NA        1.092
+    goal_ipw 0.059841 0.1399 0.1520      0.1495          NA        1.069
+         ry2 0.076598 0.1464 0.1651      0.1405      0.1416        0.960
+       ctmle 0.008363 0.1436 0.1437      0.1236          NA        0.861
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.060   0.960   0.970     0.446      0
+        1.104   0.946   0.972     0.526      0
+        1.010   0.864   0.864     0.383      0
+        1.001   0.882   0.882     0.393      0
+        1.017   0.888   0.890     0.409      0
+        1.012   0.930   0.954     0.495      0
+        1.010   0.864   0.864     0.383      0
+        1.001   0.882   0.882     0.393      0
+        1.092   0.944   0.964     0.554      0
+        1.084   0.944   0.962     0.518      0
+        1.029   0.856   0.862     0.383      0
+        1.046   0.966   0.966     0.406      0
+        1.056   0.968   0.970     0.457      0
+        1.052   0.968   0.968     0.456      0
+        0.963   0.870   0.868     0.373      0
+           NA   0.952      NA     0.642      0
+           NA   0.940      NA     0.586      0
+        0.967   0.898   0.900     0.551      0
+           NA   0.922      NA     0.485      0
+         arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+      oracle      6.00         1.0000            1.0000         1.000
+        full     20.00         0.0000            1.0000         0.000
+     out_thr      4.24         0.0052            0.0052         0.982
+     out_bic      5.18         0.0076            0.0248         0.840
+     oal_fix      2.00         0.0000            0.0000         1.000
+    oal_wamd     12.51         0.0256            0.7852         0.103
+    oads_thr      4.24         0.0052            0.0052         0.982
+    oads_bic      5.18         0.0076            0.0248         0.840
+     trt_bic      8.50         0.0000            0.0300         0.000
+         bch     11.35         0.0000            1.0000         0.000
+ out_thr_arm      4.34         0.0028            0.0056         0.972
+  oracle_ols      6.00             NA                NA            NA
+    ols_full     20.00             NA                NA            NA
+     ols_pds     11.31             NA                NA            NA
+     ols_obs      4.26             NA                NA            NA
+     oal_ipw     12.66             NA                NA            NA
+    goal_ipw     16.87             NA                NA            NA
+         ry2      5.09             NA                NA            NA
+       ctmle       NaN             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+          1.0000     0.0000          NA             NA         0.145
+          1.0000    12.0000          NA             NA         0.145
+          0.0660     0.0856          NA             NA         0.145
+          0.1452     0.7272          NA             NA         0.145
+          0.0000     0.0000          NA             NA         0.145
+          0.8854     5.2808          NA             NA         0.145
+          0.0660     0.0856           0              0         0.145
+          0.1452     0.7272           0              0         0.145
+          1.0000     2.1480          NA             NA         0.145
+          1.0000     3.3500          NA             NA         0.145
+          0.0626     0.1844          NA             NA         0.145
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell M : M (misspecified OM) 
+         arm     bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+      oracle -0.01102  0.276 0.276       0.261       0.274        0.944
+        full  0.00521  0.363 0.362       0.349       0.408        0.963
+     out_thr  0.00292  0.282 0.282       0.262       0.276        0.928
+     out_bic  0.00293  0.299 0.298       0.278       0.300        0.931
+     oal_fix  0.89802  0.301 0.947       0.243       0.246        0.808
+    oal_wamd -0.00307  0.346 0.345       0.318       0.356        0.919
+    oads_thr  0.00292  0.282 0.282       0.262       0.276        0.928
+    oads_bic  0.00293  0.299 0.298       0.278       0.300        0.931
+     trt_bic -0.00466  0.360 0.360       0.339       0.375        0.941
+         bch  0.00390  0.352 0.352       0.328       0.369        0.932
+ out_thr_arm  0.02430  0.301 0.302       0.264       0.279        0.875
+  oracle_ols -0.01228  0.223 0.223       0.204       0.205        0.913
+    ols_full -0.04331  0.279 0.282       0.253       0.256        0.907
+     ols_pds -0.04707  0.276 0.279       0.251       0.252        0.911
+     ols_obs -0.04284  0.242 0.245       0.221       0.220        0.914
+     oal_ipw  0.12381  0.336 0.358       0.338          NA        1.005
+    goal_ipw  0.10368  0.325 0.341       0.324          NA        0.997
+         ry2  0.05094  0.429 0.431       0.384       0.409        0.896
+       ctmle  0.01620  0.352 0.352       0.254          NA        0.721
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        0.993   0.940   0.952     1.023      0
+        1.125   0.946   0.968     1.369      0
+        0.979   0.926   0.938     1.026      0
+        1.005   0.918   0.940     1.090      0
+        0.819   0.082   0.086     0.952      0
+        1.030   0.920   0.958     1.246      0
+        0.979   0.926   0.938     1.026      0
+        1.005   0.918   0.940     1.090      0
+        1.041   0.934   0.958     1.327      0
+        1.048   0.924   0.960     1.287      0
+        0.925   0.918   0.934     1.033      0
+        0.920   0.930   0.930     0.799      0
+        0.918   0.928   0.926     0.992      0
+        0.914   0.934   0.932     0.984      0
+        0.908   0.930   0.928     0.867      0
+           NA   0.912      NA     1.324      0
+           NA   0.928      NA     1.270      0
+        0.953   0.924   0.936     1.505      0
+           NA   0.816      NA     0.995      0
+         arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+      oracle     6.000         1.0000            1.0000         1.000
+        full    20.000         0.0000            1.0000         0.000
+     out_thr     6.192         0.7680            0.9628         0.974
+     out_bic     8.305         0.1300            0.9888         0.651
+     oal_fix     0.804         0.0000            0.0000         1.000
+    oal_wamd    12.674         0.0184            0.9344         0.102
+    oads_thr     6.192         0.7680            0.9628         0.974
+    oads_bic     8.305         0.1300            0.9888         0.651
+     trt_bic     8.513         0.0000            0.0364         0.000
+         bch    11.532         0.0000            0.9984         0.000
+ out_thr_arm     6.319         0.5712            0.8836         0.944
+  oracle_ols     6.000             NA                NA            NA
+    ols_full    20.000             NA                NA            NA
+     ols_pds    11.390             NA                NA            NA
+     ols_obs     6.214             NA                NA            NA
+     oal_ipw    12.422             NA                NA            NA
+    goal_ipw    15.798             NA                NA            NA
+         ry2     7.686             NA                NA            NA
+       ctmle       NaN             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000      0.000          NA             NA         0.285
+           1.000     12.000          NA             NA         0.285
+           0.997      0.204          NA             NA         0.285
+           0.999      1.926          NA             NA         0.285
+           0.185      0.000          NA             NA         0.285
+           1.000      5.288          NA             NA         0.285
+           0.997      0.204           0              0         0.285
+           0.999      1.926           0              0         0.285
+           1.000      2.146          NA             NA         0.285
+           1.000      3.534          NA             NA         0.285
+           0.984      0.385          NA             NA         0.285
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell P1 : P1 (n=500,p=100) 
+         arm      bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+      oracle -0.021180  0.217 0.218       0.229       0.238        1.054
+        full -0.057504  0.889 0.890       0.914       1.386        1.028
+     out_thr  0.145966  0.228 0.271       0.220       0.232        0.963
+     out_bic  0.156352  0.228 0.276       0.219       0.232        0.959
+     oal_fix  0.689707  0.234 0.728       0.211       0.212        0.904
+    oal_wamd -0.022198  0.490 0.490       0.481       0.606        0.981
+    oads_thr  0.145966  0.228 0.271       0.220       0.232        0.963
+    oads_bic  0.156352  0.228 0.276       0.219       0.232        0.959
+     trt_bic -0.018415  0.345 0.345       0.332       0.360        0.962
+         bch -0.005988  0.335 0.335       0.321       0.359        0.957
+ out_thr_arm  0.245661  0.251 0.351       0.221       0.234        0.881
+  oracle_ols -0.019035  0.199 0.199       0.201       0.202        1.010
+    ols_full -0.022767  0.251 0.251       0.253       0.283        1.009
+     ols_pds -0.031776  0.228 0.230       0.229       0.232        1.004
+     ols_obs  0.078326  0.221 0.234       0.195       0.196        0.883
+     oal_ipw  0.135692  0.276 0.307       0.278          NA        1.007
+    goal_ipw  0.132400  0.258 0.289       0.263          NA        1.023
+         ry2  0.277601  0.334 0.434       0.294       0.301        0.880
+       ctmle -0.000224  0.385 0.385       0.221          NA        0.574
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.097   0.958   0.968     0.898      0
+        1.559   0.962   0.998     3.583      0
+        1.016   0.882   0.902     0.862      0
+        1.017   0.882   0.904     0.858      0
+        0.907   0.106   0.106     0.828      0
+        1.236   0.966   0.980     1.885      0
+        1.016   0.882   0.902     0.862      0
+        1.017   0.882   0.904     0.858      0
+        1.042   0.944   0.964     1.301      0
+        1.070   0.950   0.978     1.257      0
+        0.930   0.754   0.788     0.867      0
+        1.018   0.950   0.954     0.787      0
+        1.129   0.946   0.968     0.990      0
+        1.017   0.942   0.944     0.899      0
+        0.889   0.900   0.894     0.765      0
+           NA   0.910      NA     1.089      0
+           NA   0.912      NA     1.032      0
+        0.901   0.808   0.814     1.152      0
+           NA   0.732      NA     0.867      0
+         arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+      oracle      6.00         1.0000            1.0000        1.0000
+        full    100.00         0.0000            1.0000        0.0000
+     out_thr      6.07         0.0416            0.1356        0.9748
+     out_bic      6.28         0.0124            0.1156        0.9432
+     oal_fix      0.29         0.0000            0.0000        1.0000
+    oal_wamd     37.87         0.0000            0.8668        0.0676
+    oads_thr      6.07         0.0416            0.1356        0.9748
+    oads_bic      6.28         0.0124            0.1156        0.9432
+     trt_bic      8.52         0.0000            0.0016        0.0000
+         bch     12.39         0.0000            0.9940        0.0000
+ out_thr_arm      7.06         0.0020            0.0360        0.9340
+  oracle_ols      6.00             NA                NA            NA
+    ols_full    100.00             NA                NA            NA
+     ols_pds     12.37             NA                NA            NA
+     ols_obs      6.06             NA                NA            NA
+     oal_ipw     37.10             NA                NA            NA
+    goal_ipw     72.45             NA                NA            NA
+         ry2      4.88             NA                NA            NA
+       ctmle       NaN             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000       0.00          NA             NA         0.293
+           1.000      92.00          NA             NA         0.293
+           0.367       1.33          NA             NA         0.293
+           0.302       1.64          NA             NA         0.293
+           0.000       0.00          NA             NA         0.293
+           0.957      30.56          NA             NA         0.293
+           0.367       1.33           0              0         0.293
+           0.302       1.64           0              0         0.293
+           0.995       2.47          NA             NA         0.293
+           0.999       4.40          NA             NA         0.293
+           0.214       2.95          NA             NA         0.293
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell P2 : P2 (n=500,p=200) 
+        arm     bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle 0.019138  0.233 0.233       0.228       0.237        0.978
+    out_thr 0.250899  0.258 0.359       0.222       0.237        0.859
+    out_bic 0.219237  0.249 0.331       0.217       0.231        0.871
+    oal_fix 0.776262  0.218 0.806       0.210       0.210        0.962
+   oal_wamd 0.124572  1.053 1.058       0.907       1.181        0.862
+   oads_thr 0.250899  0.258 0.359       0.222       0.237        0.859
+   oads_bic 0.219237  0.249 0.331       0.217       0.231        0.871
+    trt_bic 0.037330  0.357 0.358       0.341       0.368        0.955
+        bch 0.068410  0.345 0.351       0.333       0.371        0.965
+ oracle_ols 0.010766  0.206 0.206       0.201       0.203        0.977
+   ols_full 0.015045  0.287 0.287       0.294       0.381        1.023
+    ols_pds 0.000131  0.228 0.227       0.230       0.234        1.013
+    ols_obs 0.138042  0.243 0.279       0.195       0.196        0.800
+    oal_ipw 0.250481  0.271 0.368       0.266          NA        0.984
+   goal_ipw 0.240401  0.256 0.351       0.257          NA        1.004
+        ry2 0.387511  0.376 0.540       0.288       0.294        0.765
+      ctmle 0.539660  0.526 0.753       0.111          NA        0.211
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.018  0.9367  0.9500     0.893      0
+        0.918  0.7333  0.7600     0.868      0
+        0.927  0.7767  0.7967     0.850      0
+        0.964  0.0333  0.0333     0.823      0
+        1.122  0.9300  0.9767     3.556      0
+        0.918  0.7333  0.7600     0.868      0
+        0.927  0.7767  0.7967     0.850      0
+        1.031  0.9467  0.9667     1.337      0
+        1.076  0.9400  0.9633     1.305      0
+        0.984  0.9667  0.9667     0.790      0
+        1.327  0.9400  0.9900     1.151      0
+        1.029  0.9600  0.9533     0.903      0
+        0.807  0.8267  0.8267     0.763      0
+           NA  0.8100      NA     1.044      0
+           NA  0.8100      NA     1.006      0
+        0.781  0.6667  0.6667     1.129      0
+           NA  0.2316      NA     0.436     15
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle      6.00          1.000          1.000000        1.0000
+    out_thr      7.27          0.008          0.067333        0.9660
+    out_bic      6.17          0.006          0.067333        0.9560
+    oal_fix      0.07          0.000          0.000000        1.0000
+   oal_wamd     65.65          0.000          0.763333        0.0733
+   oads_thr      7.27          0.008          0.067333        0.9660
+   oads_bic      6.17          0.006          0.067333        0.9560
+    trt_bic      8.62          0.000          0.000667        0.0000
+        bch     12.65          0.000          0.983333        0.0000
+ oracle_ols      6.00             NA                NA            NA
+   ols_full    200.00             NA                NA            NA
+    ols_pds     12.40             NA                NA            NA
+    ols_obs      7.28             NA                NA            NA
+    oal_ipw     59.34             NA                NA            NA
+   goal_ipw    124.27             NA                NA            NA
+        ry2      4.14             NA                NA            NA
+      ctmle       NaN             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000       0.00          NA             NA         0.361
+           0.258       2.91          NA             NA         0.361
+           0.230       1.75          NA             NA         0.361
+           0.000       0.00          NA             NA         0.361
+           0.918      58.49          NA             NA         0.361
+           0.258       2.91           0              0         0.361
+           0.230       1.75           0              0         0.361
+           0.993       2.60          NA             NA         0.361
+           0.998       4.66          NA             NA         0.361
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell C : C (AR(1) rho=.5, n=500,p=20) 
+         arm     bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+      oracle -0.01744  0.294 0.295       0.264       0.288        0.896
+        full -0.00039  0.368 0.368       0.325       0.400        0.882
+     out_thr  0.00638  0.304 0.303       0.264       0.289        0.870
+     out_bic -0.01504  0.307 0.307       0.271       0.300        0.882
+     oal_fix  1.32971  0.470 1.410       0.273       0.283        0.580
+    oal_wamd  0.00820  0.348 0.347       0.305       0.363        0.877
+    oads_thr  0.00638  0.304 0.303       0.264       0.289        0.870
+    oads_bic -0.01504  0.307 0.307       0.271       0.300        0.882
+     trt_bic  0.00164  0.359 0.358       0.308       0.363        0.858
+         bch  0.00505  0.344 0.344       0.297       0.354        0.863
+ out_thr_arm  0.04604  0.317 0.321       0.266       0.291        0.838
+  oracle_ols -0.01586  0.245 0.245       0.222       0.224        0.906
+    ols_full -0.00829  0.267 0.267       0.251       0.257        0.939
+     ols_pds -0.00900  0.267 0.267       0.249       0.252        0.932
+     ols_obs -0.01415  0.247 0.247       0.222       0.224        0.898
+     oal_ipw  0.41940  0.473 0.632       0.544          NA        1.150
+    goal_ipw  0.37383  0.422 0.563       0.520          NA        1.233
+         ry2 -0.00958  0.425 0.425       0.378       0.418        0.889
+       ctmle  0.00424  0.377 0.376       0.230          NA        0.611
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        0.978   0.928   0.952     1.034      0
+        1.087   0.916   0.962     1.272      0
+        0.952   0.926   0.948     1.035      0
+        0.979   0.920   0.954     1.060      0
+        0.602   0.034   0.044     1.070      0
+        1.045   0.908   0.956     1.194      0
+        0.952   0.926   0.948     1.035      0
+        0.979   0.920   0.954     1.060      0
+        1.012   0.896   0.936     1.207      0
+        1.028   0.894   0.946     1.164      0
+        0.917   0.916   0.936     1.043      0
+        0.915   0.928   0.930     0.868      0
+        0.962   0.938   0.944     0.984      0
+        0.946   0.930   0.936     0.975      0
+        0.907   0.926   0.930     0.870      0
+           NA   0.808      NA     2.133      0
+           NA   0.848      NA     2.039      0
+        0.983   0.926   0.950     1.482      0
+           NA   0.752      NA     0.902      1
+         arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+      oracle      6.00         1.0000             1.000         1.000
+        full     20.00         0.0000             1.000         0.000
+     out_thr      6.08         0.7396             0.892         0.975
+     out_bic      7.15         0.3736             0.997         0.878
+     oal_fix      1.57         0.0000             0.000         1.000
+    oal_wamd     14.32         0.0084             0.944         0.107
+    oads_thr      6.08         0.7396             0.892         0.975
+    oads_bic      7.15         0.3736             0.997         0.878
+     trt_bic      8.28         0.0000             0.066         0.000
+         bch     10.36         0.0000             1.000         0.000
+ out_thr_arm      6.04         0.4720             0.679         0.945
+  oracle_ols      6.00             NA                NA            NA
+    ols_full     20.00             NA                NA            NA
+     ols_pds     10.40             NA                NA            NA
+     ols_obs      6.17             NA                NA            NA
+     oal_ipw     14.67             NA                NA            NA
+    goal_ipw     16.07             NA                NA            NA
+         ry2      7.19             NA                NA            NA
+       ctmle       NaN             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000      0.000          NA             NA         0.331
+           1.000     12.000          NA             NA         0.331
+           0.978      0.164          NA             NA         0.331
+           1.000      1.023          NA             NA         0.331
+           0.352      0.000          NA             NA         0.331
+           0.998      6.883          NA             NA         0.331
+           0.978      0.164           0              0         0.331
+           1.000      1.023           0              0         0.331
+           1.000      1.777          NA             NA         0.331
+           1.000      2.364          NA             NA         0.331
+           0.933      0.334          NA             NA         0.331
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell Bd : Bd (bounded Rademacher, n=500,p=20) 
+         arm      bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+      oracle  0.005696  0.198 0.198       0.201       0.205        1.016
+        full -0.005186  0.265 0.265       0.279       0.304        1.055
+     out_thr  0.004719  0.200 0.200       0.202       0.207        1.011
+     out_bic -0.004347  0.211 0.211       0.212       0.220        1.002
+     oal_fix  0.700546  0.244 0.742       0.222       0.222        0.910
+    oal_wamd -0.003349  0.243 0.242       0.257       0.275        1.058
+    oads_thr  0.004719  0.200 0.200       0.202       0.207        1.011
+    oads_bic -0.004347  0.211 0.211       0.212       0.220        1.002
+     trt_bic  0.051887  0.265 0.270       0.272       0.278        1.026
+         bch  0.004946  0.249 0.249       0.259       0.272        1.040
+ out_thr_arm  0.007177  0.205 0.205       0.204       0.209        0.993
+  oracle_ols  0.005008  0.193 0.193       0.190       0.191        0.984
+    ols_full  0.002828  0.212 0.212       0.207       0.212        0.974
+     ols_pds -0.000323  0.210 0.210       0.205       0.208        0.973
+     ols_obs  0.004877  0.194 0.194       0.190       0.191        0.976
+     oal_ipw  0.024060  0.221 0.222       0.266          NA        1.203
+    goal_ipw  0.025399  0.216 0.218       0.260          NA        1.200
+         ry2  0.024725  0.295 0.296       0.295       0.303        0.999
+       ctmle -0.001799  0.226 0.226       0.216          NA        0.954
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.037   0.958   0.962     0.788      0
+        1.150   0.964   0.974     1.095      0
+        1.036   0.958   0.962     0.794      0
+        1.044   0.946   0.958     0.830      0
+        0.913   0.136   0.140     0.869      0
+        1.132   0.964   0.968     1.006      0
+        1.036   0.958   0.962     0.794      0
+        1.044   0.946   0.958     0.830      0
+        1.048   0.948   0.958     1.067      0
+        1.090   0.956   0.966     1.016      0
+        1.019   0.948   0.956     0.799      0
+        0.992   0.948   0.954     0.744      0
+        0.998   0.942   0.946     0.810      0
+        0.988   0.940   0.944     0.802      0
+        0.985   0.946   0.952     0.744      0
+           NA   0.978      NA     1.042      0
+           NA   0.974      NA     1.018      0
+        1.026   0.946   0.952     1.156      0
+           NA   0.944      NA     0.847      0
+         arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+      oracle     6.000         1.0000            1.0000        1.0000
+        full    20.000         0.0000            1.0000        0.0000
+     out_thr     6.196         0.8204            0.9980        0.9720
+     out_bic     8.030         0.1712            0.9996        0.7200
+     oal_fix     0.358         0.0000            0.0000        1.0000
+    oal_wamd    14.502         0.0128            0.9800        0.0604
+    oads_thr     6.196         0.8204            0.9980        0.9720
+    oads_bic     8.030         0.1712            0.9996        0.7200
+     trt_bic     7.545         0.0000            0.0216        0.0024
+         bch    10.976         0.0000            1.0000        0.0016
+ out_thr_arm     6.418         0.6376            0.9788        0.9348
+  oracle_ols     6.000             NA                NA            NA
+    ols_full    20.000             NA                NA            NA
+     ols_pds    10.900             NA                NA            NA
+     ols_obs     6.192             NA                NA            NA
+     oal_ipw    14.462             NA                NA            NA
+    goal_ipw    17.870             NA                NA            NA
+         ry2     7.928             NA                NA            NA
+       ctmle       NaN             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+          1.0000      0.000          NA             NA         0.255
+          1.0000     12.000          NA             NA         0.255
+          0.9994      0.169          NA             NA         0.255
+          0.9998      1.728          NA             NA         0.255
+          0.0918      0.000          NA             NA         0.255
+          1.0000      6.916          NA             NA         0.255
+          0.9994      0.169           0              0         0.255
+          0.9998      1.728           0              0         0.255
+          0.9358      1.563          NA             NA         0.255
+          1.0000      2.981          NA             NA         0.255
+          0.9950      0.373          NA             NA         0.255
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell H : H (heteroscedastic, n=500,p=20) 
+         arm      bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+      oracle -0.012264  0.243 0.243       0.238       0.250        0.979
+        full  0.000504  0.330 0.330       0.322       0.374        0.976
+     out_thr -0.010440  0.250 0.250       0.239       0.252        0.958
+     out_bic -0.013823  0.271 0.271       0.255       0.274        0.939
+     oal_fix  0.823026  0.315 0.881       0.231       0.234        0.733
+    oal_wamd -0.007284  0.297 0.297       0.288       0.321        0.968
+    oads_thr -0.010440  0.250 0.250       0.239       0.252        0.958
+    oads_bic -0.013823  0.271 0.271       0.255       0.274        0.939
+     trt_bic -0.012600  0.338 0.338       0.316       0.350        0.936
+         bch -0.001158  0.318 0.318       0.303       0.341        0.952
+ out_thr_arm -0.001441  0.252 0.252       0.241       0.254        0.953
+  oracle_ols -0.001185  0.206 0.205       0.203       0.202        0.989
+    ols_full -0.003695  0.236 0.236       0.234       0.237        0.991
+     ols_pds -0.007363  0.234 0.234       0.232       0.233        0.988
+     ols_obs -0.002596  0.209 0.209       0.203       0.202        0.972
+     oal_ipw  0.123213  0.297 0.321       0.316          NA        1.066
+    goal_ipw  0.096500  0.275 0.291       0.302          NA        1.101
+         ry2  0.013814  0.370 0.370       0.351       0.374        0.948
+       ctmle  0.000866  0.310 0.310       0.234          NA        0.756
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.027   0.952   0.962     0.933      0
+        1.135   0.950   0.974     1.262      0
+        1.010   0.950   0.962     0.938      0
+        1.012   0.934   0.958     0.998      0
+        0.744   0.132   0.134     0.904      0
+        1.080   0.934   0.960     1.128      0
+        1.010   0.950   0.962     0.938      0
+        1.012   0.934   0.958     0.998      0
+        1.036   0.936   0.952     1.239      0
+        1.072   0.938   0.972     1.187      0
+        1.007   0.954   0.962     0.943      0
+        0.983   0.946   0.940     0.797      0
+        1.004   0.946   0.948     0.916      0
+        0.993   0.946   0.946     0.908      0
+        0.966   0.942   0.936     0.797      0
+           NA   0.940      NA     1.240      0
+           NA   0.948      NA     1.184      0
+        1.009   0.924   0.940     1.376      0
+           NA   0.856      NA     0.919      0
+         arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+      oracle      6.00         1.0000            1.0000         1.000
+        full     20.00         0.0000            1.0000         0.000
+     out_thr      6.23         0.7876            0.9948         0.971
+     out_bic      8.36         0.1212            0.9980         0.664
+     oal_fix      1.17         0.0000            0.0000         1.000
+    oal_wamd     11.98         0.0304            0.9348         0.135
+    oads_thr      6.23         0.7876            0.9948         0.971
+    oads_bic      8.36         0.1212            0.9980         0.664
+     trt_bic      8.54         0.0000            0.0472         0.000
+         bch     11.63         0.0000            1.0000         0.000
+ out_thr_arm      6.42         0.6272            0.9712         0.942
+  oracle_ols      6.00             NA                NA            NA
+    ols_full     20.00             NA                NA            NA
+     ols_pds     11.51             NA                NA            NA
+     ols_obs      6.20             NA                NA            NA
+     oal_ipw     12.09             NA                NA            NA
+    goal_ipw     15.29             NA                NA            NA
+         ry2      8.12             NA                NA            NA
+       ctmle       NaN             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000      0.000          NA             NA         0.263
+           1.000     12.000          NA             NA         0.263
+           0.998      0.208          NA             NA         0.263
+           0.999      1.982          NA             NA         0.263
+           0.291      0.000          NA             NA         0.263
+           1.000      4.704          NA             NA         0.263
+           0.998      0.208           0              0         0.263
+           0.999      1.982           0              0         0.263
+           1.000      2.178          NA             NA         0.263
+           1.000      3.635          NA             NA         0.263
+           0.994      0.389          NA             NA         0.263
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell IV6 : IV6 (six instruments, n=500,p=20) 
+         arm     bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+      oracle -0.00727  0.205 0.205       0.212       0.218        1.035
+        full -0.02584  0.349 0.350       0.324       0.398        0.929
+     out_thr -0.00850  0.210 0.210       0.215       0.222        1.023
+     out_bic -0.02027  0.239 0.240       0.236       0.251        0.988
+     oal_fix  0.76836  0.232 0.803       0.223       0.224        0.958
+    oal_wamd -0.01391  0.311 0.311       0.287       0.322        0.920
+    oads_thr -0.00850  0.210 0.210       0.215       0.222        1.023
+    oads_bic -0.02027  0.239 0.240       0.236       0.251        0.988
+     trt_bic -0.02201  0.362 0.362       0.330       0.392        0.911
+         bch -0.02353  0.347 0.347       0.318       0.382        0.917
+ out_thr_arm -0.00529  0.218 0.218       0.217       0.226        0.996
+  oracle_ols -0.00732  0.186 0.186       0.194       0.195        1.044
+    ols_full -0.00898  0.251 0.251       0.250       0.256        0.998
+     ols_pds -0.00967  0.250 0.249       0.250       0.254        1.000
+     ols_obs -0.01127  0.192 0.192       0.194       0.196        1.011
+     oal_ipw  0.11791  0.287 0.310       0.301          NA        1.048
+    goal_ipw  0.09350  0.258 0.274       0.281          NA        1.091
+         ry2 -0.00713  0.324 0.324       0.325       0.341        1.005
+       ctmle -0.01151  0.381 0.381       0.229          NA        0.601
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.065   0.966   0.966     0.832      0
+        1.139   0.932   0.980     1.271      0
+        1.058   0.964   0.966     0.841      0
+        1.050   0.958   0.962     0.926      0
+        0.964   0.086   0.086     0.873      0
+        1.034   0.942   0.962     1.124      0
+        1.058   0.964   0.966     0.841      0
+        1.050   0.958   0.962     0.926      0
+        1.085   0.932   0.968     1.292      0
+        1.102   0.932   0.974     1.247      0
+        1.033   0.958   0.958     0.852      0
+        1.053   0.970   0.974     0.760      0
+        1.021   0.954   0.958     0.981      0
+        1.019   0.954   0.958     0.978      0
+        1.020   0.968   0.972     0.761      0
+           NA   0.940      NA     1.180      0
+           NA   0.944      NA     1.103      0
+        1.052   0.956   0.964     1.275      0
+           NA   0.750      NA     0.898      0
+         arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+      oracle     6.000         1.0000             1.000        1.0000
+        full    20.000         0.0000             1.000        0.0000
+     out_thr     6.215         0.7992             0.996        0.9068
+     out_bic     8.237         0.1444             1.000        0.3632
+     oal_fix     0.603         0.0000             0.000        1.0000
+    oal_wamd    12.194         0.0044             0.930        0.0096
+    oads_thr     6.215         0.7992             0.996        0.9068
+    oads_bic     8.237         0.1444             1.000        0.3632
+     trt_bic    14.158         0.0000             0.208        0.0000
+         bch    15.997         0.0000             1.000        0.0000
+ out_thr_arm     6.408         0.6300             0.969        0.8256
+  oracle_ols     6.000             NA                NA            NA
+    ols_full    20.000             NA                NA            NA
+     ols_pds    16.024             NA                NA            NA
+     ols_obs     6.196             NA                NA            NA
+     oal_ipw    12.306             NA                NA            NA
+    goal_ipw    15.980             NA                NA            NA
+         ry2     7.874             NA                NA            NA
+       ctmle       NaN             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000      0.000          NA             NA          0.26
+           1.000      8.000          NA             NA          0.26
+           0.999      0.122          NA             NA          0.26
+           1.000      1.226          NA             NA          0.26
+           0.150      0.000          NA             NA          0.26
+           1.000      2.437          NA             NA          0.26
+           0.999      0.122           0              0          0.26
+           1.000      1.226           0              0          0.26
+           1.000      3.332          NA             NA          0.26
+           1.000      3.997          NA             NA          0.26
+           0.995      0.248          NA             NA          0.26
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell HE : HE (effect heterogeneity, n=500,p=20) 
+         arm    bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+      oracle  0.0131  0.257 0.257       0.252       0.268        0.978
+        full  0.0165  0.346 0.346       0.331       0.401        0.958
+     out_thr  0.0142  0.261 0.261       0.253       0.270        0.969
+     out_bic  0.0116  0.279 0.278       0.268       0.293        0.962
+     oal_fix  0.7588  0.307 0.818       0.249       0.253        0.811
+    oal_wamd  0.0179  0.309 0.310       0.297       0.338        0.959
+    oads_thr  0.0142  0.261 0.261       0.253       0.270        0.969
+    oads_bic  0.0116  0.279 0.278       0.268       0.293        0.962
+     trt_bic  0.0103  0.347 0.347       0.324       0.373        0.934
+         bch  0.0145  0.329 0.329       0.311       0.364        0.945
+ out_thr_arm  0.0187  0.265 0.266       0.253       0.272        0.956
+  oracle_ols -0.1292  0.226 0.260       0.217       0.220        0.959
+    ols_full -0.1306  0.248 0.280       0.246       0.253        0.992
+     ols_pds -0.1339  0.246 0.280       0.244       0.249        0.990
+     ols_obs -0.1299  0.228 0.263       0.217       0.220        0.948
+     oal_ipw  0.1549  0.326 0.361       0.361          NA        1.107
+    goal_ipw  0.1354  0.298 0.327       0.342          NA        1.148
+         ry2  0.0225  0.386 0.387       0.376       0.408        0.973
+       ctmle  0.0237  0.330 0.330       0.242          NA        0.735
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.042   0.944   0.960     0.986      0
+        1.161   0.930   0.974     1.299      0
+        1.036   0.946   0.960     0.990      0
+        1.051   0.938   0.964     1.050      0
+        0.825   0.194   0.202     0.976      0
+        1.092   0.924   0.966     1.163      0
+        1.036   0.946   0.960     0.990      0
+        1.051   0.938   0.964     1.050      0
+        1.075   0.928   0.960     1.270      0
+        1.106   0.930   0.964     1.218      0
+        1.025   0.944   0.956     0.994      0
+        0.975   0.892   0.900     0.849      0
+        1.021   0.914   0.918     0.964      0
+        1.010   0.906   0.912     0.957      0
+        0.964   0.892   0.900     0.849      0
+           NA   0.926      NA     1.416      0
+           NA   0.942      NA     1.341      0
+        1.057   0.936   0.954     1.473      0
+           NA   0.846      NA     0.950      0
+         arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+      oracle      6.00          1.000            1.0000         1.000
+        full     20.00          0.000            1.0000         0.000
+     out_thr      6.21          0.797            0.9944         0.974
+     out_bic      8.29          0.146            0.9972         0.674
+     oal_fix      1.60          0.000            0.0000         1.000
+    oal_wamd     11.47          0.030            0.9072         0.153
+    oads_thr      6.21          0.797            0.9944         0.974
+    oads_bic      8.29          0.146            0.9972         0.674
+     trt_bic      8.62          0.000            0.0468         0.000
+         bch     11.55          0.000            1.0000         0.000
+ out_thr_arm      6.39          0.640            0.9708         0.951
+  oracle_ols      6.00             NA                NA            NA
+    ols_full     20.00             NA                NA            NA
+     ols_pds     11.41             NA                NA            NA
+     ols_obs      6.19             NA                NA            NA
+     oal_ipw     11.48             NA                NA            NA
+    goal_ipw     14.61             NA                NA            NA
+         ry2      8.05             NA                NA            NA
+       ctmle       NaN             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000      0.000          NA             NA         0.269
+           1.000     12.000          NA             NA         0.269
+           0.998      0.189          NA             NA         0.269
+           0.999      1.939          NA             NA         0.269
+           0.206      0.000          NA             NA         0.269
+           0.999      4.272          NA             NA         0.269
+           0.998      0.189           0              0         0.269
+           0.999      1.939           0              0         0.269
+           1.000      2.232          NA             NA         0.269
+           1.000      3.549          NA             NA         0.269
+           0.991      0.371          NA             NA         0.269
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell EM : EM (effect modification, opposite slopes, n=500,p=20) 
+         arm    bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+      oracle -0.0140  0.267 0.268       0.272       0.296        1.015
+        full -0.0192  0.387 0.388       0.342       0.438        0.883
+     out_thr -0.3533  0.282 0.452       0.276       0.296        0.979
+     out_bic -0.3290  0.307 0.449       0.286       0.313        0.932
+     oal_fix  0.4325  0.308 0.531       0.260       0.262        0.845
+    oal_wamd -0.1392  0.364 0.389       0.315       0.372        0.866
+    oads_thr -0.3533  0.282 0.452       0.276       0.296        0.979
+    oads_bic -0.3290  0.307 0.449       0.286       0.313        0.932
+     trt_bic -0.0278  0.386 0.386       0.328       0.401        0.852
+         bch -0.0247  0.362 0.363       0.316       0.391        0.872
+ out_thr_arm -0.0124  0.279 0.279       0.274       0.302        0.985
+  oracle_ols -0.3170  0.234 0.394       0.230       0.239        0.982
+    ols_full -0.3227  0.264 0.417       0.259       0.271        0.980
+     ols_pds -0.3248  0.261 0.417       0.257       0.266        0.982
+     ols_obs -0.3169  0.233 0.393       0.223       0.231        0.959
+     oal_ipw -0.1039  0.378 0.391       0.349          NA        0.925
+    goal_ipw -0.1634  0.353 0.389       0.337          NA        0.953
+         ry2 -0.2983  0.419 0.514       0.395       0.429        0.943
+       ctmle -0.0410  0.385 0.387       0.258          NA        0.669
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.108   0.948   0.964     1.065      0
+        1.131   0.894   0.970     1.340      0
+        1.049   0.744   0.784     1.081      0
+        1.022   0.782   0.830     1.119      0
+        0.851   0.556   0.556     1.020      0
+        1.021   0.882   0.924     1.236      0
+        1.049   0.744   0.784     1.081      0
+        1.022   0.782   0.830     1.119      0
+        1.040   0.906   0.956     1.288      0
+        1.079   0.892   0.962     1.239      0
+        1.085   0.936   0.962     1.076      0
+        1.022   0.712   0.738     0.901      0
+        1.025   0.766   0.790     1.015      0
+        1.018   0.760   0.780     1.007      0
+        0.995   0.688   0.720     0.875      0
+           NA   0.938      NA     1.370      0
+           NA   0.932      NA     1.320      0
+        1.025   0.870   0.898     1.547      0
+           NA   0.810      NA     1.010      0
+         arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+      oracle     6.000         1.0000            1.0000         1.000
+        full    20.000         0.0000            1.0000         0.000
+     out_thr     5.214         0.0144            0.0172         0.969
+     out_bic     6.717         0.0200            0.1200         0.756
+     oal_fix     0.428         0.0000            0.0000         1.000
+    oal_wamd    11.381         0.0132            0.6372         0.118
+    oads_thr     5.214         0.0144            0.0172         0.969
+    oads_bic     6.717         0.0200            0.1200         0.756
+     trt_bic     8.531         0.0000            0.0484         0.000
+         bch    11.168         0.0000            0.9980         0.000
+ out_thr_arm     6.382         0.6532            0.9712         0.937
+  oracle_ols     6.000             NA                NA            NA
+    ols_full    20.000             NA                NA            NA
+     ols_pds    11.106             NA                NA            NA
+     ols_obs     5.200             NA                NA            NA
+     oal_ipw    11.184             NA                NA            NA
+    goal_ipw    15.158             NA                NA            NA
+         ry2     6.548             NA                NA            NA
+       ctmle       NaN             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000      0.000          NA             NA         0.273
+           1.000     12.000          NA             NA         0.273
+           0.999      0.171          NA             NA         0.273
+           0.999      1.338          NA             NA         0.273
+           0.138      0.000          NA             NA         0.273
+           1.000      4.394          NA             NA         0.273
+           0.999      0.171           0              0         0.273
+           0.999      1.338           0              0         0.273
+           1.000      2.172          NA             NA         0.273
+           1.000      3.170          NA             NA         0.273
+           0.995      0.347          NA             NA         0.273
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B500_k1.50 : B (boundary seq., kappa=1.50, b_n=0.693) 
+        arm    bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle -0.0129  0.237 0.237       0.245       0.258        1.033
+       full -0.0113  0.320 0.320       0.325       0.384        1.014
+    out_thr -0.0141  0.238 0.238       0.246       0.261        1.036
+    out_bic -0.0164  0.257 0.257       0.262       0.285        1.021
+    oal_fix  0.7048  0.353 0.788       0.244       0.249        0.691
+   oads_thr -0.0141  0.238 0.238       0.246       0.261        1.036
+   oads_bic -0.0164  0.257 0.257       0.262       0.285        1.021
+        bch -0.0136  0.307 0.307       0.306       0.350        0.994
+ oracle_ols -0.0149  0.204 0.205       0.209       0.211        1.021
+   ols_full -0.0171  0.235 0.235       0.238       0.244        1.013
+    ols_pds -0.0205  0.233 0.234       0.236       0.240        1.012
+    ols_obs -0.0172  0.203 0.203       0.209       0.211        1.029
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.091   0.954   0.964     0.959      0
+        1.200   0.946   0.974     1.273      0
+        1.097   0.956   0.968     0.966      0
+        1.108   0.954   0.968     1.028      0
+        0.706   0.266   0.272     0.956      0
+        1.097   0.956   0.968     0.966      0
+        1.108   0.954   0.968     1.028      0
+        1.138   0.936   0.974     1.198      0
+        1.031   0.956   0.956     0.818      0
+        1.039   0.958   0.960     0.932      0
+        1.028   0.954   0.954     0.925      0
+        1.040   0.960   0.960     0.818      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle      6.00          1.000             1.000         1.000
+       full     20.00          0.000             1.000         0.000
+    out_thr      6.20          0.814             0.998         0.972
+    out_bic      8.39          0.114             0.999         0.649
+    oal_fix      1.88          0.000             0.000         1.000
+   oads_thr      6.20          0.814             0.998         0.972
+   oads_bic      8.39          0.114             0.999         0.649
+        bch     11.61          0.000             1.000         0.000
+ oracle_ols      6.00             NA                NA            NA
+   ols_full     20.00             NA                NA            NA
+    ols_pds     11.62             NA                NA            NA
+    ols_obs      6.16             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000      0.000          NA             NA         0.268
+           1.000     12.000          NA             NA         0.268
+           1.000      0.176          NA             NA         0.268
+           1.000      1.994          NA             NA         0.268
+           0.691      0.000          NA             NA         0.268
+           1.000      0.176           0              0         0.268
+           1.000      1.994           0              0         0.268
+           1.000      3.615          NA             NA         0.268
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B500_k1.00 : B (boundary seq., kappa=1.00, b_n=0.278) 
+        arm     bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle -0.00549  0.241 0.241       0.244       0.257        1.013
+       full -0.01075  0.329 0.329       0.322       0.379        0.977
+    out_thr  0.17195  0.261 0.312       0.225       0.234        0.861
+    out_bic  0.14362  0.279 0.314       0.235       0.251        0.843
+    oal_fix  0.72041  0.245 0.761       0.212       0.213        0.868
+   oads_thr  0.17195  0.261 0.312       0.225       0.234        0.861
+   oads_bic  0.14362  0.279 0.314       0.235       0.251        0.843
+        bch -0.00488  0.315 0.314       0.303       0.345        0.962
+ oracle_ols  0.00429  0.209 0.208       0.208       0.210        0.998
+   ols_full -0.00150  0.238 0.238       0.237       0.243        0.997
+    ols_pds -0.00431  0.237 0.237       0.236       0.239        0.992
+    ols_obs  0.09276  0.243 0.260       0.201       0.202        0.827
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.068   0.940   0.954     0.957      0
+        1.151   0.950   0.972     1.261      0
+        0.898   0.836   0.844     0.881      0
+        0.897   0.846   0.882     0.923      0
+        0.872   0.116   0.120     0.833      0
+        0.898   0.836   0.844     0.881      0
+        0.897   0.846   0.882     0.923      0
+        1.097   0.948   0.962     1.186      0
+        1.006   0.940   0.942     0.816      0
+        1.019   0.952   0.956     0.930      0
+        1.005   0.946   0.952     0.923      0
+        0.832   0.882   0.880     0.789      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle     6.000         1.0000             1.000         1.000
+       full    20.000         0.0000             1.000         0.000
+    out_thr     5.272         0.2408             0.297         0.971
+    out_bic     6.883         0.0576             0.436         0.749
+    oal_fix     0.488         0.0000             0.000         1.000
+   oads_thr     5.272         0.2408             0.297         0.971
+   oads_bic     6.883         0.0576             0.436         0.749
+        bch    11.716         0.0000             1.000         0.000
+ oracle_ols     6.000             NA                NA            NA
+   ols_full    20.000             NA                NA            NA
+    ols_pds    11.650             NA                NA            NA
+    ols_obs     5.444             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+          1.0000      0.000          NA             NA         0.268
+          1.0000     12.000          NA             NA         0.268
+          0.5312      0.182          NA             NA         0.268
+          0.6154      1.378          NA             NA         0.268
+          0.0018      0.000          NA             NA         0.268
+          0.5312      0.182           0              0         0.268
+          0.6154      1.378           0              0         0.268
+          1.0000      3.716          NA             NA         0.268
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B500_k0.50 : B (boundary seq., kappa=0.50, b_n=0.111) 
+        arm      bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle -0.004857  0.243 0.243       0.245       0.258        1.007
+       full -0.006262  0.316 0.316       0.320       0.377        1.013
+    out_thr  0.133898  0.215 0.253       0.204       0.210        0.949
+    out_bic  0.125522  0.220 0.253       0.213       0.223        0.970
+    oal_fix  0.534546  0.253 0.591       0.211       0.212        0.833
+   oads_thr  0.133898  0.215 0.253       0.204       0.210        0.949
+   oads_bic  0.125522  0.220 0.253       0.213       0.223        0.970
+        bch -0.002828  0.315 0.315       0.301       0.341        0.955
+ oracle_ols  0.000266  0.213 0.213       0.209       0.210        0.980
+   ols_full  0.008555  0.243 0.242       0.238       0.243        0.981
+    ols_pds  0.005445  0.242 0.242       0.236       0.239        0.977
+    ols_obs  0.109070  0.216 0.242       0.191       0.192        0.886
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.059   0.944   0.954     0.960      0
+        1.193   0.952   0.976     1.256      0
+        0.975   0.884   0.896     0.801      0
+        1.013   0.892   0.912     0.836      0
+        0.837   0.320   0.326     0.827      0
+        0.975   0.884   0.896     0.801      0
+        1.013   0.892   0.912     0.836      0
+        1.083   0.936   0.958     1.178      0
+        0.986   0.938   0.938     0.819      0
+        1.004   0.942   0.940     0.933      0
+        0.990   0.942   0.938     0.926      0
+        0.891   0.872   0.874     0.750      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle     6.000         1.0000            1.0000         1.000
+       full    20.000         0.0000            1.0000         0.000
+    out_thr     4.334         0.0088            0.0104         0.965
+    out_bic     5.574         0.0020            0.0336         0.808
+    oal_fix     0.493         0.0000            0.0000         1.000
+   oads_thr     4.334         0.0088            0.0104         0.965
+   oads_bic     5.574         0.0020            0.0336         0.808
+        bch    11.368         0.0000            1.0000         0.000
+ oracle_ols     6.000             NA                NA            NA
+   ols_full    20.000             NA                NA            NA
+    ols_pds    11.308             NA                NA            NA
+    ols_obs     4.332             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+          1.0000      0.000          NA             NA         0.268
+          1.0000     12.000          NA             NA         0.268
+          0.0734      0.156          NA             NA         0.268
+          0.1476      1.076          NA             NA         0.268
+          0.0000      0.000          NA             NA         0.268
+          0.0734      0.156           0              0         0.268
+          0.1476      1.076           0              0         0.268
+          1.0000      3.368          NA             NA         0.268
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B500_k0.25 : B (boundary seq., kappa=0.25, b_n=0.071) 
+        arm     bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle  0.00661  0.232 0.232       0.243       0.255        1.046
+       full -0.00375  0.324 0.324       0.318       0.375        0.981
+    out_thr  0.07856  0.197 0.212       0.203       0.208        1.028
+    out_bic  0.07457  0.210 0.223       0.211       0.219        1.002
+    oal_fix  0.48402  0.237 0.539       0.211       0.212        0.888
+   oads_thr  0.07856  0.197 0.212       0.203       0.208        1.028
+   oads_bic  0.07457  0.210 0.223       0.211       0.219        1.002
+        bch -0.00741  0.307 0.307       0.298       0.339        0.971
+ oracle_ols -0.00327  0.200 0.200       0.208       0.210        1.040
+   ols_full  0.00120  0.233 0.232       0.237       0.242        1.018
+    ols_pds -0.00287  0.230 0.230       0.235       0.238        1.023
+    ols_obs  0.07078  0.191 0.203       0.190       0.191        0.993
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.098   0.956   0.966     0.952      0
+        1.159   0.944   0.970     1.245      0
+        1.054   0.942   0.948     0.794      0
+        1.044   0.948   0.960     0.826      0
+        0.893   0.364   0.370     0.826      0
+        1.054   0.942   0.948     0.794      0
+        1.044   0.948   0.960     0.826      0
+        1.105   0.936   0.958     1.169      0
+        1.049   0.954   0.954     0.815      0
+        1.039   0.958   0.962     0.929      0
+        1.035   0.958   0.960     0.922      0
+        1.001   0.938   0.936     0.743      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle     6.000         1.0000            1.0000         1.000
+       full    20.000         0.0000            1.0000         0.000
+    out_thr     4.276         0.0012            0.0012         0.964
+    out_bic     5.496         0.0028            0.0108         0.816
+    oal_fix     0.492         0.0000            0.0000         1.000
+   oads_thr     4.276         0.0012            0.0012         0.964
+   oads_bic     5.496         0.0028            0.0108         0.816
+        bch    11.251         0.0000            0.9992         0.000
+ oracle_ols     6.000             NA                NA            NA
+   ols_full    20.000             NA                NA            NA
+    ols_pds    11.232             NA                NA            NA
+    ols_obs     4.266             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+          1.0000       0.00          NA             NA         0.267
+          1.0000      12.00          NA             NA         0.267
+          0.0302       0.18          NA             NA         0.267
+          0.0860       1.13          NA             NA         0.267
+          0.0000       0.00          NA             NA         0.267
+          0.0302       0.18           0              0         0.267
+          0.0860       1.13           0              0         0.267
+          1.0000       3.25          NA             NA         0.267
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B2000_k1.50 : B (boundary seq., kappa=1.50, b_n=0.469) 
+        arm      bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle -7.43e-04  0.117 0.117       0.114       0.117        0.980
+       full  2.06e-03  0.138 0.138       0.134       0.148        0.971
+    out_thr -5.87e-04  0.117 0.116       0.114       0.117        0.982
+    out_bic  4.71e-05  0.124 0.124       0.118       0.122        0.946
+    oal_fix  1.30e-02  0.142 0.142       0.123       0.125        0.867
+   oads_thr -5.87e-04  0.117 0.116       0.114       0.117        0.982
+   oads_bic  4.71e-05  0.124 0.124       0.118       0.122        0.946
+        bch  2.12e-03  0.138 0.138       0.133       0.146        0.963
+ oracle_ols -7.91e-04  0.104 0.104       0.104       0.104        0.996
+   ols_full -5.48e-03  0.111 0.111       0.117       0.117        1.052
+    ols_pds -6.24e-03  0.111 0.111       0.116       0.117        1.052
+    ols_obs -1.30e-03  0.104 0.104       0.104       0.104        0.995
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.002   0.934   0.948     0.448      0
+        1.073   0.942   0.962     0.527      0
+        1.005   0.934   0.946     0.449      0
+        0.979   0.926   0.938     0.461      0
+        0.885   0.910   0.916     0.481      0
+        1.005   0.934   0.946     0.449      0
+        0.979   0.926   0.938     0.461      0
+        1.055   0.938   0.964     0.520      0
+        0.999   0.948   0.950     0.406      0
+        1.058   0.966   0.964     0.457      0
+        1.056   0.966   0.962     0.456      0
+        0.998   0.946   0.948     0.406      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle      6.00          1.000                 1         1.000
+       full     20.00          0.000                 1         0.000
+    out_thr      6.10          0.904                 1         0.989
+    out_bic      7.80          0.207                 1         0.703
+    oal_fix      3.95          0.000                 0         1.000
+   oads_thr      6.10          0.904                 1         0.989
+   oads_bic      7.80          0.207                 1         0.703
+        bch     11.44          0.000                 1         0.000
+ oracle_ols      6.00             NA                NA            NA
+   ols_full     20.00             NA                NA            NA
+    ols_pds     11.44             NA                NA            NA
+    ols_obs      6.09             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000     0.0000          NA             NA         0.145
+           1.000    12.0000          NA             NA         0.145
+           1.000     0.0908          NA             NA         0.145
+           1.000     1.4832          NA             NA         0.145
+           0.974     0.0000          NA             NA         0.145
+           1.000     0.0908           0              0         0.145
+           1.000     1.4832           0              0         0.145
+           1.000     3.4408          NA             NA         0.145
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B2000_k1.00 : B (boundary seq., kappa=1.00, b_n=0.170) 
+        arm      bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle  0.000793  0.114 0.113       0.114       0.116        1.000
+       full -0.002430  0.143 0.143       0.134       0.149        0.939
+    out_thr  0.071960  0.133 0.151       0.108       0.110        0.811
+    out_bic  0.056168  0.134 0.145       0.112       0.115        0.837
+    oal_fix  0.210533  0.101 0.233       0.105       0.105        1.040
+   oads_thr  0.071960  0.133 0.151       0.108       0.110        0.811
+   oads_bic  0.056168  0.134 0.145       0.112       0.115        0.837
+        bch -0.002342  0.140 0.140       0.133       0.145        0.944
+ oracle_ols -0.001113  0.104 0.104       0.104       0.104        0.999
+   ols_full -0.004998  0.119 0.119       0.117       0.117        0.980
+    ols_pds -0.006138  0.119 0.119       0.117       0.117        0.979
+    ols_obs  0.028306  0.123 0.126       0.102       0.102        0.829
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.024   0.946   0.948     0.445      0
+        1.038   0.932   0.960     0.527      0
+        0.825   0.804   0.814     0.423      0
+        0.860   0.852   0.860     0.440      0
+        1.043   0.490   0.490     0.411      0
+        0.825   0.804   0.814     0.423      0
+        0.860   0.852   0.860     0.440      0
+        1.036   0.936   0.954     0.520      0
+        1.000   0.952   0.952     0.406      0
+        0.986   0.954   0.954     0.458      0
+        0.983   0.952   0.954     0.457      0
+        0.830   0.892   0.892     0.398      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle      6.00          1.000             1.000         1.000
+       full     20.00          0.000             1.000         0.000
+    out_thr      5.44          0.426             0.467         0.982
+    out_bic      6.92          0.123             0.626         0.757
+    oal_fix      2.00          0.000             0.000         1.000
+   oads_thr      5.44          0.426             0.467         0.982
+   oads_bic      6.92          0.123             0.626         0.757
+        bch     11.33          0.000             1.000         0.000
+ oracle_ols      6.00             NA                NA            NA
+   ols_full     20.00             NA                NA            NA
+    ols_pds     11.40             NA                NA            NA
+    ols_obs      5.65             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000     0.0000          NA             NA         0.145
+           1.000    12.0000          NA             NA         0.145
+           0.673     0.0768          NA             NA         0.145
+           0.765     1.1296          NA             NA         0.145
+           0.001     0.0000          NA             NA         0.145
+           0.673     0.0768           0              0         0.145
+           0.765     1.1296           0              0         0.145
+           1.000     3.3348          NA             NA         0.145
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B2000_k0.50 : B (boundary seq., kappa=0.50, b_n=0.062) 
+        arm     bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle  0.00198 0.1153 0.115      0.1136      0.1162        0.985
+       full  0.00372 0.1482 0.148      0.1337      0.1479        0.902
+    out_thr  0.07379 0.0981 0.123      0.0974      0.0980        0.993
+    out_bic  0.07214 0.1019 0.125      0.1000      0.1010        0.982
+    oal_fix  0.07903 0.1060 0.132      0.1042      0.1045        0.984
+   oads_thr  0.07379 0.0981 0.123      0.0974      0.0980        0.993
+   oads_bic  0.07214 0.1019 0.125      0.1000      0.1010        0.982
+        bch  0.00395 0.1469 0.147      0.1318      0.1446        0.897
+ oracle_ols  0.00109 0.1040 0.104      0.1036      0.1038        0.996
+   ols_full -0.00111 0.1184 0.118      0.1167      0.1172        0.986
+    ols_pds -0.00206 0.1182 0.118      0.1165      0.1168        0.986
+    ols_obs  0.06502 0.1028 0.122      0.0950      0.0951        0.925
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.008   0.954   0.956     0.445      0
+        0.998   0.924   0.948     0.524      0
+        0.998   0.870   0.870     0.382      0
+        0.991   0.874   0.878     0.392      0
+        0.986   0.876   0.876     0.409      0
+        0.998   0.870   0.870     0.382      0
+        0.991   0.874   0.878     0.392      0
+        0.984   0.920   0.950     0.516      0
+        0.998   0.950   0.952     0.406      0
+        0.990   0.952   0.952     0.457      0
+        0.988   0.952   0.950     0.457      0
+        0.926   0.858   0.862     0.373      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle      6.00         1.0000            1.0000         1.000
+       full     20.00         0.0000            1.0000         0.000
+    out_thr      4.22         0.0064            0.0072         0.980
+    out_bic      5.15         0.0068            0.0236         0.836
+    oal_fix      2.00         0.0000            0.0000         1.000
+   oads_thr      4.22         0.0064            0.0072         0.980
+   oads_bic      5.15         0.0068            0.0236         0.836
+        bch     11.48         0.0000            1.0000         0.000
+ oracle_ols      6.00             NA                NA            NA
+   ols_full     20.00             NA                NA            NA
+    ols_pds     11.47             NA                NA            NA
+    ols_obs      4.22             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+          1.0000     0.0000          NA             NA         0.145
+          1.0000    12.0000          NA             NA         0.145
+          0.0576     0.0848          NA             NA         0.145
+          0.1218     0.7344          NA             NA         0.145
+          0.0000     0.0000          NA             NA         0.145
+          0.0576     0.0848           0              0         0.145
+          0.1218     0.7344           0              0         0.145
+          1.0000     3.4776          NA             NA         0.145
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B2000_k0.25 : B (boundary seq., kappa=0.25, b_n=0.037) 
+        arm     bias emp_sd  rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle -0.00198 0.1147 0.115      0.1136      0.1162        0.991
+       full -0.00636 0.1428 0.143      0.1343      0.1482        0.941
+    out_thr  0.04350 0.0955 0.105      0.0969      0.0973        1.014
+    out_bic  0.04260 0.0981 0.107      0.0993      0.1001        1.011
+    oal_fix  0.04523 0.1010 0.111      0.1042      0.1045        1.031
+   oads_thr  0.04350 0.0955 0.105      0.0969      0.0973        1.014
+   oads_bic  0.04260 0.0981 0.107      0.0993      0.1001        1.011
+        bch -0.00444 0.1419 0.142      0.1326      0.1451        0.934
+ oracle_ols -0.00275 0.1014 0.101      0.1035      0.1037        1.021
+   ols_full -0.00434 0.1138 0.114      0.1166      0.1171        1.024
+    ols_pds -0.00501 0.1136 0.114      0.1163      0.1167        1.024
+    ols_obs  0.03977 0.0961 0.104      0.0945      0.0947        0.984
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.014   0.932   0.936     0.445      0
+        1.038   0.922   0.954     0.527      0
+        1.020   0.928   0.928     0.380      0
+        1.020   0.924   0.926     0.389      0
+        1.035   0.944   0.944     0.408      0
+        1.020   0.928   0.928     0.380      0
+        1.020   0.924   0.926     0.389      0
+        1.023   0.928   0.946     0.520      0
+        1.023   0.944   0.952     0.406      0
+        1.029   0.952   0.956     0.457      0
+        1.027   0.950   0.954     0.456      0
+        0.986   0.926   0.928     0.371      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle      6.00         1.0000            1.0000         1.000
+       full     20.00         0.0000            1.0000         0.000
+    out_thr      4.15         0.0004            0.0008         0.988
+    out_bic      5.11         0.0016            0.0076         0.868
+    oal_fix      2.00         0.0000            0.0000         1.000
+   oads_thr      4.15         0.0004            0.0008         0.988
+   oads_bic      5.11         0.0016            0.0076         0.868
+        bch     11.45         0.0000            1.0000         0.000
+ oracle_ols      6.00             NA                NA            NA
+   ols_full     20.00             NA                NA            NA
+    ols_pds     11.35             NA                NA            NA
+    ols_obs      4.14             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+          1.0000     0.0000          NA             NA         0.145
+          1.0000    12.0000          NA             NA         0.145
+          0.0262     0.0852          NA             NA         0.145
+          0.0780     0.8104          NA             NA         0.145
+          0.0000     0.0000          NA             NA         0.145
+          0.0262     0.0852           0              0         0.145
+          0.0780     0.8104           0              0         0.145
+          1.0000     3.4500          NA             NA         0.145
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B8000_k1.50 : B (boundary seq., kappa=1.50, b_n=0.301) 
+        arm      bias emp_sd   rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle  0.000318 0.0546 0.0545      0.0560      0.0570        1.026
+       full -0.003609 0.0652 0.0652      0.0643      0.0702        0.987
+    out_thr  0.000423 0.0545 0.0545      0.0561      0.0570        1.028
+    out_bic  0.001242 0.0571 0.0570      0.0573      0.0587        1.004
+    oal_fix  0.001176 0.0587 0.0586      0.0607      0.0617        1.034
+   oads_thr  0.000423 0.0545 0.0545      0.0561      0.0570        1.028
+   oads_bic  0.001242 0.0571 0.0570      0.0573      0.0587        1.004
+        bch -0.002946 0.0651 0.0651      0.0641      0.0698        0.985
+ oracle_ols  0.000805 0.0506 0.0506      0.0517      0.0518        1.022
+   ols_full  0.000635 0.0565 0.0564      0.0581      0.0582        1.029
+    ols_pds  0.000441 0.0564 0.0564      0.0581      0.0581        1.030
+    ols_obs  0.000919 0.0506 0.0506      0.0517      0.0518        1.022
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+         1.04   0.952   0.954     0.220      0
+         1.08   0.940   0.966     0.252      0
+         1.05   0.954   0.956     0.220      0
+         1.03   0.952   0.956     0.225      0
+         1.05   0.956   0.958     0.238      0
+         1.05   0.954   0.956     0.220      0
+         1.03   0.952   0.956     0.225      0
+         1.07   0.940   0.966     0.251      0
+         1.02   0.948   0.946     0.203      0
+         1.03   0.954   0.954     0.228      0
+         1.03   0.954   0.954     0.228      0
+         1.02   0.948   0.946     0.203      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle      6.00          1.000                 1         1.000
+       full     20.00          0.000                 1         0.000
+    out_thr      6.04          0.961                 1         0.994
+    out_bic      7.48          0.226                 1         0.735
+    oal_fix      4.01          0.000                 0         1.000
+   oads_thr      6.04          0.961                 1         0.994
+   oads_bic      7.48          0.226                 1         0.735
+        bch     11.28          0.000                 1         0.000
+ oracle_ols      6.00             NA                NA            NA
+   ols_full     20.00             NA                NA            NA
+    ols_pds     11.18             NA                NA            NA
+    ols_obs      6.03             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+               1     0.0000          NA             NA        0.0787
+               1    12.0000          NA             NA        0.0787
+               1     0.0328          NA             NA        0.0787
+               1     1.1996          NA             NA        0.0787
+               1     0.0000          NA             NA        0.0787
+               1     0.0328           0              0        0.0787
+               1     1.1996           0              0        0.0787
+               1     3.2780          NA             NA        0.0787
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B8000_k1.00 : B (boundary seq., kappa=1.00, b_n=0.100) 
+        arm    bias emp_sd   rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle 0.00333 0.0569 0.0569      0.0561      0.0571        0.987
+       full 0.00390 0.0682 0.0683      0.0643      0.0702        0.942
+    out_thr 0.03122 0.0658 0.0728      0.0543      0.0550        0.825
+    out_bic 0.02166 0.0651 0.0685      0.0563      0.0575        0.865
+    oal_fix 0.12828 0.0536 0.1390      0.0519      0.0520        0.969
+   oads_thr 0.03122 0.0658 0.0728      0.0543      0.0550        0.825
+   oads_bic 0.02166 0.0651 0.0685      0.0563      0.0575        0.865
+        bch 0.00413 0.0681 0.0682      0.0640      0.0698        0.940
+ oracle_ols 0.00444 0.0512 0.0514      0.0518      0.0518        1.011
+   ols_full 0.00432 0.0556 0.0557      0.0582      0.0582        1.046
+    ols_pds 0.00423 0.0557 0.0558      0.0581      0.0582        1.044
+    ols_obs 0.01267 0.0568 0.0582      0.0513      0.0513        0.903
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.004   0.938   0.942     0.220      0
+        1.029   0.916   0.960     0.252      0
+        0.836   0.838   0.844     0.213      0
+        0.884   0.882   0.886     0.221      0
+        0.970   0.330   0.330     0.204      0
+        0.836   0.838   0.844     0.213      0
+        0.884   0.882   0.886     0.221      0
+        1.025   0.924   0.964     0.251      0
+        1.011   0.950   0.948     0.203      0
+        1.047   0.952   0.956     0.228      0
+        1.045   0.950   0.950     0.228      0
+        0.903   0.906   0.906     0.201      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle      6.00          1.000             1.000         1.000
+       full     20.00          0.000             1.000         0.000
+    out_thr      5.63          0.617             0.640         0.994
+    out_bic      7.00          0.212             0.807         0.749
+    oal_fix      2.01          0.000             0.000         1.000
+   oads_thr      5.63          0.617             0.640         0.994
+   oads_bic      7.00          0.212             0.807         0.749
+        bch     11.25          0.000             1.000         0.000
+ oracle_ols      6.00             NA                NA            NA
+   ols_full     20.00             NA                NA            NA
+    ols_pds     11.24             NA                NA            NA
+    ols_obs      5.84             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000     0.0000          NA             NA        0.0788
+           1.000    12.0000          NA             NA        0.0788
+           0.798     0.0312          NA             NA        0.0788
+           0.887     0.9584          NA             NA        0.0788
+           0.000     0.0000          NA             NA        0.0788
+           0.798     0.0312           0              0        0.0788
+           0.887     0.9584           0              0        0.0788
+           1.000     3.2504          NA             NA        0.0788
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B8000_k0.50 : B (boundary seq., kappa=0.50, b_n=0.034) 
+        arm    bias emp_sd   rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle 0.00284 0.0567 0.0567      0.0560      0.0570        0.988
+       full 0.00325 0.0676 0.0676      0.0641      0.0701        0.949
+    out_thr 0.04241 0.0490 0.0648      0.0481      0.0482        0.982
+    out_bic 0.03929 0.0515 0.0647      0.0493      0.0495        0.957
+    oal_fix 0.04442 0.0516 0.0680      0.0518      0.0519        1.005
+   oads_thr 0.04241 0.0490 0.0648      0.0481      0.0482        0.982
+   oads_bic 0.03929 0.0515 0.0647      0.0493      0.0495        0.957
+        bch 0.00336 0.0675 0.0675      0.0639      0.0697        0.947
+ oracle_ols 0.00316 0.0511 0.0511      0.0518      0.0518        1.013
+   ols_full 0.00354 0.0555 0.0555      0.0581      0.0582        1.048
+    ols_pds 0.00336 0.0555 0.0555      0.0581      0.0581        1.047
+    ols_obs 0.03800 0.0503 0.0630      0.0474      0.0474        0.942
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        1.006   0.952   0.962     0.220      0
+        1.037   0.930   0.966     0.251      0
+        0.984   0.860   0.860     0.189      0
+        0.961   0.864   0.866     0.193      0
+        1.006   0.872   0.874     0.203      0
+        0.984   0.860   0.860     0.189      0
+        0.961   0.864   0.866     0.193      0
+        1.032   0.934   0.962     0.251      0
+        1.014   0.962   0.962     0.203      0
+        1.049   0.956   0.958     0.228      0
+        1.047   0.958   0.958     0.228      0
+        0.943   0.858   0.860     0.186      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle      6.00         1.0000            1.0000         1.000
+       full     20.00         0.0000            1.0000         0.000
+    out_thr      4.12         0.0052            0.0052         0.993
+    out_bic      4.96         0.0060            0.0236         0.878
+    oal_fix      2.03         0.0000            0.0000         1.000
+   oads_thr      4.12         0.0052            0.0052         0.993
+   oads_bic      4.96         0.0060            0.0236         0.878
+        bch     11.29         0.0000            1.0000         0.000
+ oracle_ols      6.00             NA                NA            NA
+   ols_full     20.00             NA                NA            NA
+    ols_pds     11.15             NA                NA            NA
+    ols_obs      4.15             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+          1.0000      0.000          NA             NA        0.0788
+          1.0000     12.000          NA             NA        0.0788
+          0.0414      0.034          NA             NA        0.0788
+          0.1250      0.584          NA             NA        0.0788
+          0.0000      0.000          NA             NA        0.0788
+          0.0414      0.034           0              0        0.0788
+          0.1250      0.584           0              0        0.0788
+          1.0000      3.293          NA             NA        0.0788
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B8000_k0.25 : B (boundary seq., kappa=0.25, b_n=0.019) 
+        arm    bias emp_sd   rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle 0.00370 0.0572 0.0573      0.0560      0.0569        0.978
+       full 0.00206 0.0680 0.0680      0.0641      0.0700        0.942
+    out_thr 0.02565 0.0485 0.0548      0.0478      0.0479        0.986
+    out_bic 0.02436 0.0482 0.0540      0.0485      0.0487        1.006
+    oal_fix 0.02522 0.0537 0.0592      0.0518      0.0518        0.965
+   oads_thr 0.02565 0.0485 0.0548      0.0478      0.0479        0.986
+   oads_bic 0.02436 0.0482 0.0540      0.0485      0.0487        1.006
+        bch 0.00213 0.0679 0.0679      0.0639      0.0696        0.941
+ oracle_ols 0.00159 0.0520 0.0520      0.0517      0.0517        0.995
+   ols_full 0.00224 0.0579 0.0579      0.0581      0.0582        1.003
+    ols_pds 0.00191 0.0579 0.0579      0.0581      0.0581        1.003
+    ols_obs 0.02409 0.0471 0.0529      0.0472      0.0472        1.000
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        0.995   0.946   0.950     0.219      0
+        1.029   0.934   0.958     0.251      0
+        0.988   0.914   0.914     0.188      0
+        1.009   0.922   0.924     0.190      0
+        0.966   0.906   0.906     0.203      0
+        0.988   0.914   0.914     0.188      0
+        1.009   0.922   0.924     0.190      0
+        1.025   0.940   0.958     0.250      0
+        0.995   0.954   0.952     0.203      0
+        1.004   0.954   0.952     0.228      0
+        1.003   0.954   0.952     0.228      0
+        1.001   0.920   0.920     0.185      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle      6.00         1.0000            1.0000         1.000
+       full     20.00         0.0000            1.0000         0.000
+    out_thr      4.06         0.0008            0.0008         0.998
+    out_bic      4.78         0.0012            0.0044         0.915
+    oal_fix      2.02         0.0000            0.0000         1.000
+   oads_thr      4.06         0.0008            0.0008         0.998
+   oads_bic      4.78         0.0012            0.0044         0.915
+        bch     11.24         0.0000            1.0000         0.000
+ oracle_ols      6.00             NA                NA            NA
+   ols_full     20.00             NA                NA            NA
+    ols_pds     11.12             NA                NA            NA
+    ols_obs      4.06             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+          1.0000     0.0000          NA             NA        0.0788
+          1.0000    12.0000          NA             NA        0.0788
+          0.0116     0.0328          NA             NA        0.0788
+          0.0562     0.5760          NA             NA        0.0788
+          0.0000     0.0000          NA             NA        0.0788
+          0.0116     0.0328           0              0        0.0788
+          0.0562     0.5760           0              0        0.0788
+          1.0000     3.2376          NA             NA        0.0788
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B32000_k1.50 : B (boundary seq., kappa=1.50, b_n=0.187) 
+        arm      bias emp_sd   rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle -2.73e-04 0.0276 0.0276      0.0280      0.0284        1.011
+       full -5.36e-04 0.0336 0.0336      0.0318      0.0346        0.945
+    out_thr -2.44e-04 0.0277 0.0277      0.0280      0.0284        1.009
+    out_bic -5.39e-05 0.0283 0.0283      0.0284      0.0291        1.004
+    oal_fix -1.11e-04 0.0306 0.0306      0.0302      0.0307        0.988
+   oads_thr -2.44e-04 0.0277 0.0277      0.0280      0.0284        1.009
+   oads_bic -5.39e-05 0.0283 0.0283      0.0284      0.0291        1.004
+        bch -4.66e-04 0.0336 0.0335      0.0317      0.0346        0.945
+ oracle_ols  1.62e-04 0.0251 0.0251      0.0259      0.0259        1.032
+   ols_full -2.79e-04 0.0287 0.0286      0.0290      0.0290        1.013
+    ols_pds -3.44e-04 0.0287 0.0286      0.0290      0.0290        1.013
+    ols_obs  2.27e-04 0.0252 0.0252      0.0259      0.0259        1.026
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+         1.03   0.960   0.964     0.110      0
+         1.03   0.944   0.964     0.125      0
+         1.03   0.958   0.962     0.110      0
+         1.03   0.954   0.958     0.111      0
+         1.00   0.944   0.948     0.119      0
+         1.03   0.958   0.962     0.110      0
+         1.03   0.954   0.958     0.111      0
+         1.03   0.944   0.960     0.124      0
+         1.03   0.952   0.952     0.101      0
+         1.01   0.952   0.952     0.114      0
+         1.01   0.952   0.954     0.114      0
+         1.03   0.950   0.950     0.101      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle      6.00         1.0000            1.0000         1.000
+       full     20.00         0.0000            1.0000         0.000
+    out_thr      6.01         0.9872            1.0000         0.998
+    out_bic      7.17         0.3560            1.0000         0.792
+    oal_fix      4.09         0.0036            0.0036         1.000
+   oads_thr      6.01         0.9872            1.0000         0.998
+   oads_bic      7.17         0.3560            1.0000         0.792
+        bch     10.97         0.0000            1.0000         0.000
+ oracle_ols      6.00             NA                NA            NA
+   ols_full     20.00             NA                NA            NA
+    ols_pds     10.91             NA                NA            NA
+    ols_obs      6.01             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+               1     0.0000          NA             NA        0.0424
+               1    12.0000          NA             NA        0.0424
+               1     0.0112          NA             NA        0.0424
+               1     0.9484          NA             NA        0.0424
+               1     0.0000          NA             NA        0.0424
+               1     0.0112           0              0        0.0424
+               1     0.9484           0              0        0.0424
+               1     2.9740          NA             NA        0.0424
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B32000_k1.00 : B (boundary seq., kappa=1.00, b_n=0.058) 
+        arm      bias emp_sd   rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle -0.002039 0.0290 0.0291      0.0279      0.0284        0.963
+       full -0.001352 0.0350 0.0350      0.0318      0.0346        0.906
+    out_thr  0.006523 0.0338 0.0344      0.0274      0.0278        0.812
+    out_bic  0.002559 0.0330 0.0330      0.0282      0.0288        0.856
+    oal_fix  0.071447 0.0267 0.0763      0.0258      0.0258        0.963
+   oads_thr  0.006523 0.0338 0.0344      0.0274      0.0278        0.812
+   oads_bic  0.002559 0.0330 0.0330      0.0282      0.0288        0.856
+        bch -0.001322 0.0350 0.0350      0.0317      0.0345        0.907
+ oracle_ols -0.000794 0.0265 0.0265      0.0259      0.0259        0.977
+   ols_full -0.000473 0.0297 0.0297      0.0290      0.0290        0.977
+    ols_pds -0.000518 0.0297 0.0297      0.0290      0.0290        0.977
+    ols_obs  0.001378 0.0286 0.0286      0.0257      0.0257        0.900
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        0.978   0.946   0.952     0.109      0
+        0.987   0.920   0.944     0.124      0
+        0.823   0.902   0.910     0.108      0
+        0.873   0.918   0.926     0.111      0
+        0.964   0.206   0.204     0.101      0
+        0.823   0.902   0.910     0.108      0
+        0.873   0.918   0.926     0.111      0
+        0.987   0.920   0.948     0.124      0
+        0.977   0.934   0.934     0.101      0
+        0.977   0.946   0.944     0.114      0
+        0.977   0.946   0.946     0.114      0
+        0.900   0.918   0.916     0.101      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle      6.00          1.000             1.000         1.000
+       full     20.00          0.000             1.000         0.000
+    out_thr      5.80          0.784             0.798         0.998
+    out_bic      7.01          0.304             0.918         0.781
+    oal_fix      2.15          0.000             0.000         1.000
+   oads_thr      5.80          0.784             0.798         0.998
+   oads_bic      7.01          0.304             0.918         0.781
+        bch     10.97          0.000             1.000         0.000
+ oracle_ols      6.00             NA                NA            NA
+   ols_full     20.00             NA                NA            NA
+    ols_pds     11.04             NA                NA            NA
+    ols_obs      5.92             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000      0.000          NA             NA        0.0423
+           1.000     12.000          NA             NA        0.0423
+           0.890      0.014          NA             NA        0.0423
+           0.952      0.883          NA             NA        0.0423
+           0.000      0.000          NA             NA        0.0423
+           0.890      0.014           0              0        0.0423
+           0.952      0.883           0              0        0.0423
+           1.000      2.969          NA             NA        0.0423
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B32000_k0.50 : B (boundary seq., kappa=0.50, b_n=0.018) 
+        arm      bias emp_sd   rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle -1.17e-03 0.0302 0.0302      0.0280      0.0284        0.924
+       full  4.57e-05 0.0373 0.0373      0.0318      0.0346        0.852
+    out_thr  2.09e-02 0.0249 0.0325      0.0240      0.0240        0.965
+    out_bic  1.96e-02 0.0260 0.0326      0.0244      0.0245        0.941
+    oal_fix  2.17e-02 0.0253 0.0333      0.0258      0.0258        1.017
+   oads_thr  2.09e-02 0.0249 0.0325      0.0240      0.0240        0.965
+   oads_bic  1.96e-02 0.0260 0.0326      0.0244      0.0245        0.941
+        bch  9.92e-05 0.0374 0.0374      0.0317      0.0346        0.849
+ oracle_ols -2.10e-04 0.0265 0.0265      0.0259      0.0259        0.976
+   ols_full  3.95e-04 0.0306 0.0306      0.0290      0.0290        0.948
+    ols_pds  3.46e-04 0.0306 0.0306      0.0290      0.0290        0.948
+    ols_obs  1.93e-02 0.0254 0.0319      0.0237      0.0237        0.931
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        0.939   0.928   0.934    0.1096      0
+        0.927   0.908   0.938    0.1245      0
+        0.966   0.842   0.844    0.0941      0
+        0.943   0.854   0.856    0.0958      0
+        1.018   0.874   0.876    0.1011      0
+        0.966   0.842   0.844    0.0941      0
+        0.943   0.854   0.856    0.0958      0
+        0.924   0.906   0.932    0.1244      0
+        0.976   0.938   0.938    0.1014      0
+        0.948   0.928   0.930    0.1138      0
+        0.948   0.928   0.928    0.1138      0
+        0.931   0.858   0.860    0.0928      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle      6.00         1.0000            1.0000         1.000
+       full     20.00         0.0000            1.0000         0.000
+    out_thr      4.10         0.0068            0.0068         0.998
+    out_bic      4.73         0.0080            0.0204         0.912
+    oal_fix      2.11         0.0000            0.0000         1.000
+   oads_thr      4.10         0.0068            0.0068         0.998
+   oads_bic      4.73         0.0080            0.0204         0.912
+        bch     10.98         0.0000            1.0000         0.000
+ oracle_ols      6.00             NA                NA            NA
+   ols_full     20.00             NA                NA            NA
+    ols_pds     10.94             NA                NA            NA
+    ols_obs      4.11             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+           1.000     0.0000          NA             NA        0.0423
+           1.000    12.0000          NA             NA        0.0423
+           0.041     0.0168          NA             NA        0.0423
+           0.110     0.4220          NA             NA        0.0423
+           0.000     0.0000          NA             NA        0.0423
+           0.041     0.0168           0              0        0.0423
+           0.110     0.4220           0              0        0.0423
+           1.000     2.9800          NA             NA        0.0423
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+
+==== cell B32000_k0.25 : B (boundary seq., kappa=0.25, b_n=0.010) 
+        arm      bias emp_sd   rmse mean_se_emp mean_se_stk se_ratio_emp
+     oracle -0.000176 0.0291 0.0291      0.0279      0.0284        0.961
+       full -0.000396 0.0350 0.0349      0.0317      0.0346        0.908
+    out_thr  0.012039 0.0247 0.0274      0.0239      0.0239        0.967
+    out_bic  0.011978 0.0256 0.0282      0.0242      0.0243        0.947
+    oal_fix  0.011895 0.0265 0.0291      0.0258      0.0258        0.971
+   oads_thr  0.012039 0.0247 0.0274      0.0239      0.0239        0.967
+   oads_bic  0.011978 0.0256 0.0282      0.0242      0.0243        0.947
+        bch -0.000391 0.0350 0.0349      0.0317      0.0345        0.907
+ oracle_ols -0.000535 0.0266 0.0266      0.0259      0.0259        0.972
+   ols_full -0.000909 0.0302 0.0302      0.0290      0.0290        0.962
+    ols_pds -0.000951 0.0302 0.0301      0.0290      0.0290        0.963
+    ols_obs  0.011343 0.0248 0.0273      0.0236      0.0236        0.949
+ se_ratio_stk cov_emp cov_stk width_emp n_fail
+        0.976   0.946   0.948    0.1095      0
+        0.989   0.924   0.948    0.1244      0
+        0.968   0.906   0.910    0.0936      0
+        0.948   0.916   0.916    0.0949      0
+        0.972   0.912   0.912    0.1010      0
+        0.968   0.906   0.910    0.0936      0
+        0.948   0.916   0.916    0.0949      0
+        0.988   0.926   0.950    0.1243      0
+        0.972   0.942   0.942    0.1014      0
+        0.963   0.940   0.940    0.1138      0
+        0.963   0.940   0.940    0.1138      0
+        0.949   0.902   0.900    0.0924      0
+        arm mean_size p_exact_oracle p_superset_oracle p_iv_excluded
+     oracle      6.00         1.0000            1.0000         1.000
+       full     20.00         0.0000            1.0000         0.000
+    out_thr      4.03         0.0000            0.0000         0.995
+    out_bic      4.59         0.0032            0.0056         0.902
+    oal_fix      2.13         0.0000            0.0000         1.000
+   oads_thr      4.03         0.0000            0.0000         0.995
+   oads_bic      4.59         0.0032            0.0056         0.902
+        bch     10.85         0.0000            1.0000         0.000
+ oracle_ols      6.00             NA                NA            NA
+   ols_full     20.00             NA                NA            NA
+    ols_pds     10.85             NA                NA            NA
+    ols_obs      4.04             NA                NA            NA
+ p_bdry_retained mean_noise p_oal_extra mean_oal_extra mean_thr_bdry
+          1.0000     0.0000          NA             NA        0.0424
+          1.0000    12.0000          NA             NA        0.0424
+          0.0078     0.0124          NA             NA        0.0424
+          0.0428     0.4052          NA             NA        0.0424
+          0.0000     0.0000          NA             NA        0.0424
+          0.0078     0.0124           0              0        0.0424
+          0.0428     0.4052           0              0        0.0424
+          1.0000     2.8548          NA             NA        0.0424
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+              NA         NA          NA             NA            NA
+

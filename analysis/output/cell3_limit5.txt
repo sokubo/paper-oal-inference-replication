@@ -1,0 +1,17 @@
+cell3_limit5.R: the limit of Corollary 1' along the local sequence of cell III (beta_3 = beta_4 = 3/sqrt(n))
+                        quantity         value
+                           nodes   40.00000000
+                          gamma0    0.00000000
+                        gamma_Z1    0.49287083
+                        gamma_Z2    0.49287083
+                          Delta3    0.61825345
+                          Delta4    0.61825345
+                          sigma0    4.26489989
+                          sd_psi    4.26235378
+                           ratio    0.86977907
+                        coverage    0.85985488
+                          bias_n    0.08294740
+                            sd_n    0.09536606
+                               n 2000.00000000
+                               c    3.00000000
+ change_with_30_nodes_below_1e-6          TRUE

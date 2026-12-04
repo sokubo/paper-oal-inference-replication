@@ -1,0 +1,2 @@
+apply_units3.R: rows in days against the LOS rows of output/applications3_table.csv (same split and code).
+arms compared: oal_ipw oal_wamd out_bic out_thr; values compared: 20; values that differ: 0

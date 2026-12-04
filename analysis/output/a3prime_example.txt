@@ -1,0 +1,4 @@
+# a3prime_example.R: bias of the reduced AIPW functional per unit beta3 (K), S = {1}
+ corr_Z2_Z3     K_mean      K_min     K_max     N seeds
+        0.5  4.217e-01  0.4209709 0.4220658 4e+06     3
+        0.0 -9.637e-05 -0.0006532 0.0005005 4e+06     3

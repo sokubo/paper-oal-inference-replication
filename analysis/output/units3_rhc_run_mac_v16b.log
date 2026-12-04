@@ -1,0 +1,88 @@
+RHC pool: n = 5735  p = 74 
+50 件以上の警告がありました (最初の 50 個の警告を見るには warnings() を使って下さい)
+apply_units3.R -- 2026-11-29 19:46  ( 0.2 min )
+RHC, length of stay (n = 5734 , p = 74 ), in hours (x 24), days and weeks (x 1/7); all results in days.
+AIPW arms: selection in each training fold, se_emp = empirical, se_stk = stacked sandwich; mean_size over the 5 folds.
+IPW arms: full sample, Hajek IPW with the fixed-weight sandwich SE. a_chosen: exponent a of the lambda chosen by wAMD
+(mean over folds for the AIPW arms). n_unfit: grid values that glmnet did not reach. n_tie: grid values whose wAMD ties with
+the minimum (which.min() then takes the largest lambda; with ties a_chosen is not identified; a tie of a = -5 and -10 only comes from
+rounding in glmnet's interpolation for n above about 700 and is read as a <= -5). tie_set: the tied grid values (AIPW arms: per fold, |).
+a_folds: the chosen a per fold. reached: the chosen value was reached.
+An arm whose selection or refit fails is NA in that unit (messages below).
+
+  unit  factor            arm estimate se_emp se_stk mean_size trim_frac a_chosen n_unfit n_tie reached                a_folds                          tie_set lo_emp hi_emp lo_stk hi_stk
+ hours 24.0000        out_thr    3.010 0.8233 0.8516      11.0  0.001744       NA      NA    NA      NA                     NA                               NA 1.3960  4.623 1.3405  4.679
+  days  1.0000        out_thr    3.010 0.8233 0.8516      11.0  0.001744       NA      NA    NA      NA                     NA                               NA 1.3960  4.623 1.3405  4.679
+ weeks  0.1429        out_thr    3.010 0.8233 0.8516      11.0  0.001744       NA      NA    NA      NA                     NA                               NA 1.3960  4.623 1.3405  4.679
+ hours 24.0000        out_bic    2.953 0.7857 0.7994       7.2  0.003314       NA      NA    NA      NA                     NA                               NA 1.4126  4.492 1.3857  4.519
+  days  1.0000        out_bic    2.953 0.7857 0.7994       7.2  0.003314       NA      NA    NA      NA                     NA                               NA 1.4126  4.492 1.3857  4.519
+ weeks  0.1429        out_bic    2.953 0.7857 0.7994       7.2  0.003314       NA      NA    NA      NA                     NA                               NA 1.4126  4.492 1.3857  4.519
+ hours 24.0000       oal_wamd    2.342 0.9656 1.0753      71.8  0.071503   -1.052       0   1.2       1 0.49|-0.5|-5|-0.5|0.25       0.49|-0.5|-5/-10|-0.5|0.25 0.4494  4.235 0.2344  4.450
+  days  1.0000       oal_wamd    2.371 0.9675 1.0764      72.0  0.071852   -3.200       0   1.6       1   -0.25|-5|-5|-5|-0.75 -0.25|-5/-10|-5/-10|-5/-10|-0.75 0.4748  4.267 0.2614  4.481
+ weeks  0.1429       oal_wamd    2.353 0.9743 1.0819      72.2  0.073247   -3.350       0   1.6       1      -0.75|-5|-5|-5|-1    -0.75|-5/-10|-5/-10|-5/-10|-1 0.4437  4.263 0.2327  4.474
+ hours 24.0000         oal_se    2.274 0.9546 1.0594      72.0  0.070108   -4.252       0   1.0       1  0.49|-10|-10|-0.75|-1            0.49|-10|-10|-0.75|-1 0.4025  4.145 0.1971  4.350
+  days  1.0000         oal_se    2.391 0.9635 1.0594      67.8  0.061214   -7.200       0   1.0       1      -5|-1|-10|-10|-10                -5|-1|-10|-10|-10 0.5025  4.279 0.3145  4.467
+ weeks  0.1429         oal_se    2.362 0.9953 1.0674      51.0  0.047785   -9.000       0   1.0       1     -5|-10|-10|-10|-10               -5|-10|-10|-10|-10 0.4116  4.313 0.2704  4.455
+ hours 24.0000   oal_wamd_std    2.353 0.9666 1.0743      71.8  0.072027   -4.200       0   1.8       1         -1|-5|-5|-5|-5   -1|-5/-10|-5/-10|-5/-10|-5/-10 0.4583  4.247 0.2471  4.458
+  days  1.0000   oal_wamd_std    2.353 0.9666 1.0743      71.8  0.072027   -4.200       0   1.8       1         -1|-5|-5|-5|-5   -1|-5/-10|-5/-10|-5/-10|-5/-10 0.4583  4.247 0.2471  4.458
+ weeks  0.1429   oal_wamd_std    2.353 0.9666 1.0743      71.8  0.072027   -4.200       0   1.8       1         -1|-5|-5|-5|-5   -1|-5/-10|-5/-10|-5/-10|-5/-10 0.4583  4.247 0.2471  4.458
+ hours 24.0000     oal_se_std    2.965 0.8903 0.9391      24.4  0.017265  -10.000       0   1.0       1    -10|-10|-10|-10|-10              -10|-10|-10|-10|-10 1.2206  4.710 1.1248  4.806
+  days  1.0000     oal_se_std    2.965 0.8903 0.9391      24.4  0.017265  -10.000       0   1.0       1    -10|-10|-10|-10|-10              -10|-10|-10|-10|-10 1.2206  4.710 1.1248  4.806
+ weeks  0.1429     oal_se_std    2.965 0.8903 0.9391      24.4  0.017265  -10.000       0   1.0       1    -10|-10|-10|-10|-10              -10|-10|-10|-10|-10 1.2206  4.710 1.1248  4.806
+ hours 24.0000        oal_ipw    2.541 0.9200     NA      74.0  0.070457   -0.500       0   1.0       1                     NA                             -0.5 0.7379  4.344     NA     NA
+  days  1.0000        oal_ipw    2.542 0.9201     NA      74.0  0.070457   -5.000       0   2.0       1                     NA                           -5/-10 0.7384  4.345     NA     NA
+ weeks  0.1429        oal_ipw    2.541 0.9200     NA      74.0  0.070457   -5.000       0   2.0       1                     NA                           -5/-10 0.7379  4.344     NA     NA
+ hours 24.0000     oal_se_ipw    2.545 0.9200     NA      74.0  0.070108   -1.000       0   1.0       1                     NA                               -1 0.7417  4.348     NA     NA
+  days  1.0000     oal_se_ipw    2.398 0.8970     NA      72.0  0.062435  -10.000       0   1.0       1                     NA                              -10 0.6400  4.156     NA     NA
+ weeks  0.1429     oal_se_ipw    2.588 0.9352     NA      52.0  0.042030  -10.000       0   1.0       1                     NA                              -10 0.7551  4.421     NA     NA
+ hours 24.0000    oal_ipw_std    2.543 0.9200     NA      74.0  0.070457   -5.000       0   2.0       1                     NA                           -5/-10 0.7395  4.346     NA     NA
+  days  1.0000    oal_ipw_std    2.543 0.9200     NA      74.0  0.070457   -5.000       0   2.0       1                     NA                           -5/-10 0.7395  4.346     NA     NA
+ weeks  0.1429    oal_ipw_std    2.543 0.9200     NA      74.0  0.070457   -5.000       0   2.0       1                     NA                           -5/-10 0.7395  4.346     NA     NA
+ hours 24.0000 oal_se_ipw_std    3.221 0.8787     NA      24.0  0.015173  -10.000       0   1.0       1                     NA                              -10 1.4987  4.943     NA     NA
+  days  1.0000 oal_se_ipw_std    3.221 0.8787     NA      24.0  0.015173  -10.000       0   1.0       1                     NA                              -10 1.4987  4.943     NA     NA
+ weeks  0.1429 oal_se_ipw_std    3.221 0.8787     NA      24.0  0.015173  -10.000       0   1.0       1                     NA                              -10 1.4987  4.943     NA     NA
+
+apply_units3.R: rows in days against the LOS rows of output/applications3_table.csv (same split and code).
+arms compared: oal_ipw oal_wamd out_bic out_thr; values compared: 20; values that differ: 0
+
+errors of single arms: none 
+
+oal_ipw, hours vs days: selected 74 vs 74; only in hours: none; only in days: none
+
+oal_ipw, weeks vs days: selected 74 vs 74; only in weeks: none; only in days: none
+
+oal_se_ipw, hours vs days: selected 74 vs 72; only in hours: resp1, cardYes; only in days: none
+
+oal_se_ipw, weeks vs days: selected 52 vs 72; only in weeks: none; only in days: cat2Colon Cancer, cat2Lung Cancer, caYes, caMetastatic, psychhx, immunhx, sexMale, das2d3pc, meanbp1, wtkilo1, ninsclasPrivate, ninsclasMedicare & Medicaid, respYes, sepsYes, traumaYes, orthoYes, urin1, raceother, income$11-$25k, wtkilo1_zero
+
+oal_ipw_std, hours vs days: selected 74 vs 74; only in hours: none; only in days: none
+
+oal_ipw_std, weeks vs days: selected 74 vs 74; only in weeks: none; only in days: none
+
+oal_se_ipw_std, hours vs days: selected 24 vs 24; only in hours: none; only in days: none
+
+oal_se_ipw_std, weeks vs days: selected 24 vs 24; only in weeks: none; only in days: none
+
+out_thr, hours vs days: fold frequencies differ for 0 covariates
+
+out_thr, weeks vs days: fold frequencies differ for 0 covariates
+
+out_bic, hours vs days: fold frequencies differ for 0 covariates
+
+out_bic, weeks vs days: fold frequencies differ for 0 covariates
+
+oal_wamd, hours vs days: fold frequencies differ for 1 covariates: meanbp1 (-0.2)
+
+oal_wamd, weeks vs days: fold frequencies differ for 3 covariates: cat2MOSF w/Malignancy (-0.2), ninsclasPrivate (+0.2), cardYes (+0.2)
+
+oal_se, hours vs days: fold frequencies differ for 17 covariates: cat2Colon Cancer (+0.2), cat2Lung Cancer (+0.2), caMetastatic (+0.2), psychhx (+0.4), malighx (+0.2), immunhx (+0.2), amihx (+0.2), meanbp1 (+0.4), resp1 (+0.2), wtkilo1 (+0.2), cardYes (+0.4), sepsYes (+0.2), traumaYes (+0.2), orthoYes (+0.2), urin1 (+0.2), raceother (+0.4), wtkilo1_zero (+0.2)
+
+oal_se, weeks vs days: fold frequencies differ for 38 covariates: cat1Colon Cancer (-0.2), cat2Colon Cancer (-0.6), cat2Lung Cancer (-0.4), cat2MOSF w/Malignancy (-0.2), caYes (-0.4), caMetastatic (-0.4), cardiohx (-0.4), dementhx (-0.2), psychhx (-0.6), chrpulhx (-0.2), liverhx (-0.2), immunhx (-0.6), amihx (-0.6), sexMale (-0.6), edu (-0.2), das2d3pc (-0.6), meanbp1 (-0.4), wblc1 (-0.2), resp1 (-0.6), bili1 (-0.2), pot1 (-0.4), wtkilo1 (-0.2), ninsclasPrivate (-0.4), ninsclasMedicare (-0.6), ninsclasMedicaid (-0.4), ninsclasMedicare & Medicaid (-0.6), respYes (-0.4), cardYes (-0.2), renalYes (-0.4), metaYes (-0.6), sepsYes (-0.6), traumaYes (-0.6), orthoYes (-0.4), urin1 (-0.6), raceblack (-0.6), raceother (-0.6), income$11-$25k (-0.8), income> $50k (-0.6)
+
+oal_wamd_std, hours vs days: fold frequencies differ for 0 covariates
+
+oal_wamd_std, weeks vs days: fold frequencies differ for 0 covariates
+
+oal_se_std, hours vs days: fold frequencies differ for 0 covariates
+
+oal_se_std, weeks vs days: fold frequencies differ for 0 covariates
