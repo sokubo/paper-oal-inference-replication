@@ -9,6 +9,7 @@
 [H] 25 replications (0 failed to run)  0.4 min
 [IV6] 25 replications (0 failed to run)  0.4 min
 [HE] 25 replications (0 failed to run)  0.4 min
+[EM] 25 replications (0 failed to run)  0.4 min
 [B500_k1.50] 10 replications (0 failed to run)  0.4 min
 [B500_k1.00] 10 replications (0 failed to run)  0.4 min
 [B500_k0.50] 10 replications (0 failed to run)  0.4 min
@@ -25,7 +26,7 @@
 [B32000_k1.00] 10 replications (0 failed to run)  0.7 min
 [B32000_k0.50] 10 replications (0 failed to run)  0.8 min
 [B32000_k0.25] 10 replications (0 failed to run)  0.9 min
-# convergence_check5.R  run on 2026-11-25 15:18; replications per cell: main 25, boundary 10; cores 12; 0.9 min
+# convergence_check5.R  run on 2026-12-05 18:34; replications per cell: main 25, boundary 10; cores 12; 0.9 min
 # fits = propensity/outcome refits examined (folds x replications); ps_nonconv = logistic refit at glm.fit's iteration limit;
 # ps_boundary = glm.fit boundary flag; ps_fitted01 = training fitted probabilities within 10 eps of 0/1; *_rankdef_fits = refits with aliased coefficients (set to zero);
 # ginv_fits = refits in which a sandwich block was solved with a generalized inverse; trim_frac = share of test-fold
@@ -144,6 +145,16 @@
            HE oads_bic   25  125     9.74          0           0           0
            HE  trt_bic   25  125     9.72          0           0           0
            HE      bch   25  125    12.81          0           0           0
+           EM   oracle   25  125     7.00          0           0           0
+           EM     full   25  125    21.00          0           0           0
+           EM  out_thr   25  125     6.20          0           0           0
+           EM  out_bic   25  125     8.18          0           0           0
+           EM  oal_fix   25  125     1.38          0           0           0
+           EM oal_wamd   25  125    12.98          0           0           0
+           EM oads_thr   25  125     6.20          0           0           0
+           EM oads_bic   25  125     8.18          0           0           0
+           EM  trt_bic   25  125     9.38          0           0           0
+           EM      bch   25  125    12.30          0           0           0
    B500_k1.50   oracle   10   50     7.00          0           0           0
    B500_k1.50     full   10   50    21.00          0           0           0
    B500_k1.50  out_thr   10   50     7.24          0           0           0
@@ -382,6 +393,16 @@
                0                0         0  9.76e-02             NA
                0                0         0  2.52e-01             NA
                0                0         0  2.57e-01             NA
+               0                0         0  9.14e-02             NA
+               0                0         0  3.34e-01             NA
+               0                0         0  4.66e-02             NA
+               0                0         0  8.38e-02             NA
+               0                0         0  2.48e-03             NA
+               0                0         0  2.38e-01             NA
+               0                0         0  4.66e-02             NA
+               0                0         0  8.38e-02             NA
+               0                0         0  3.11e-01             NA
+               0                0         0  3.17e-01             NA
                0                0         0  4.72e-02             NA
                0                0         0  2.73e-01             NA
                0                0         0  4.88e-02             NA
@@ -748,11 +769,21 @@
           0.0000              0.000               0         0
           0.0000              0.000               0         0
           0.0000              0.000               0         0
+          0.0000              0.000               0         0
+          0.0000              0.000               0         0
+          0.0000              0.000               0         0
+          0.0000              0.000               0         0
+          0.0000              0.000               0         0
+          0.0000              0.000               0         0
+          0.0000              0.000               0         0
+          0.0000              0.000               0         0
+          0.0000              0.000               0         0
+          0.0000              0.000               0         0
 
 est_check = largest |estimate from the instrumented refits - estimate from aipw_from_sets()| over the replications (identity check).
 
 Totals over all cells and arms:
             fits       ps_nonconv      ps_boundary      ps_fitted01 
-           20025               50                0               73 
+           21275               50                0               73 
  ps_rankdef_fits out_rankdef_fits        ginv_fits 
                0                0                5 

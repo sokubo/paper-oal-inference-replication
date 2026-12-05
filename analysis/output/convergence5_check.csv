@@ -1,4 +1,4 @@
-# convergence_check5.R  run on 2026-11-25 15:18; replications per cell: main 25, boundary 10; cores 12; 0.9 min
+# convergence_check5.R  run on 2026-12-05 18:34; replications per cell: main 25, boundary 10; cores 12; 0.9 min
 # fits = propensity/outcome refits examined (folds x replications); ps_nonconv = logistic refit at glm.fit's iteration limit;
 # ps_boundary = glm.fit boundary flag; ps_fitted01 = training fitted probabilities within 10 eps of 0/1; *_rankdef_fits = refits with aliased coefficients (set to zero);
 # ginv_fits = refits in which a sandwich block was solved with a generalized inverse; trim_frac = share of test-fold
@@ -116,6 +116,16 @@
 "HE","HE (effect heterogeneity, n=500,p=20)",500,20,"oads_bic","BIC-lasso arm + fixed-tuning OAL arm (union) + AIPW","ols",25,125,9.744,0,0,0,0,0,0,0.0976,NA,NA,0,0,0,0
 "HE","HE (effect heterogeneity, n=500,p=20)",500,20,"trt_bic","treatment-only BIC-lasso + AIPW","ols",25,125,9.72,0,0,0,0,0,0,0.25168,NA,NA,0,0,0,0
 "HE","HE (effect heterogeneity, n=500,p=20)",500,20,"bch","BCH double selection (reduced form + treatment) + AIPW","ols",25,125,12.808,0,0,0,0,0,0,0.25656,NA,NA,0,0,0,0
+"EM","EM (effect modification, opposite slopes, n=500,p=20)",500,20,"oracle","oracle set + AIPW","ols",25,125,7,0,0,0,0,0,0,0.09136,NA,NA,0,0,0,0
+"EM","EM (effect modification, opposite slopes, n=500,p=20)",500,20,"full","full set + AIPW","ols",25,125,21,0,0,0,0,0,0,0.33352,NA,NA,0,0,0,0
+"EM","EM (effect modification, opposite slopes, n=500,p=20)",500,20,"out_thr","OBS-thr: thresholded outcome arm + AIPW","ols",25,125,6.2,0,0,0,0,0,0,0.04664,NA,NA,0,0,0,0
+"EM","EM (effect modification, opposite slopes, n=500,p=20)",500,20,"out_bic","OBS-bic: outcome-only BIC-lasso + AIPW","ols",25,125,8.184,0,0,0,0,0,0,0.08384,NA,NA,0,0,0,0
+"EM","EM (effect modification, opposite slopes, n=500,p=20)",500,20,"oal_fix","OAL arm alone (fixed lambda) + AIPW","ols",25,125,1.384,0,0,0,0,0,0,0.00248,NA,NA,0,0,0,0
+"EM","EM (effect modification, opposite slopes, n=500,p=20)",500,20,"oal_wamd","naive OAL selection (wAMD) + AIPW","ols",25,125,12.984,0,0,0,0,0,0,0.238,NA,NA,0,0,0,0
+"EM","EM (effect modification, opposite slopes, n=500,p=20)",500,20,"oads_thr","thresholded arm + fixed-tuning OAL arm (union; Remark A4) + AIPW","ols",25,125,6.2,0,0,0,0,0,0,0.04664,NA,NA,0,0,0,0
+"EM","EM (effect modification, opposite slopes, n=500,p=20)",500,20,"oads_bic","BIC-lasso arm + fixed-tuning OAL arm (union) + AIPW","ols",25,125,8.184,0,0,0,0,0,0,0.08384,NA,NA,0,0,0,0
+"EM","EM (effect modification, opposite slopes, n=500,p=20)",500,20,"trt_bic","treatment-only BIC-lasso + AIPW","ols",25,125,9.376,0,0,0,0,0,0,0.31128,NA,NA,0,0,0,0
+"EM","EM (effect modification, opposite slopes, n=500,p=20)",500,20,"bch","BCH double selection (reduced form + treatment) + AIPW","ols",25,125,12.296,0,0,0,0,0,0,0.31704,NA,NA,0,0,0,0
 "B500_k1.50","B (boundary seq., kappa=1.50, b_n=0.693)",500,20,"oracle","oracle set + AIPW","ols",10,50,7,0,0,0,0,0,0,0.0472,NA,NA,0,0,0,0
 "B500_k1.50","B (boundary seq., kappa=1.50, b_n=0.693)",500,20,"full","full set + AIPW","ols",10,50,21,0,0,0,0,0,0,0.2728,NA,NA,0,0,0,0
 "B500_k1.50","B (boundary seq., kappa=1.50, b_n=0.693)",500,20,"out_thr","OBS-thr: thresholded outcome arm + AIPW","ols",10,50,7.24,0,0,0,0,0,0,0.0488,NA,NA,0,0,0,0
