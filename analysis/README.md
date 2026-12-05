@@ -7,7 +7,10 @@ This snapshot holds the scripts of version 1.6 and the outputs they produced. Th
 outputs of the earlier manuscript versions are in the Git history (tag `paper-v1.2`); the top-level
 `README.md` lists what changed since that tag. The section and table labels below (`tbl-…`,
 `fig-…`) are the labels of the manuscript source; `make_paper_tables5.py` prints the tables under
-the same labels.
+the same labels. Table numbers written inside the scripts and their outputs are not those of this
+version of the paper: `bound_tables.R` numbers its own two tables (`tbl-bound` and `tbl-rmis`), and
+`convergence_table5.R` heads `convergence5_table.md` with the number that `tbl-conv` had in
+version 1.2 (Table 11).
 
 ## Environment of the shipped outputs
 The author's Mac (Apple silicon, macOS, 12 cores): R 4.6.0, glmnet 5.0, ctmle 0.1.2, tmle 2.1.1,
